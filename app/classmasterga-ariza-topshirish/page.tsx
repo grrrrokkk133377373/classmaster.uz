@@ -41,6 +41,7 @@ export default function ApplicationPage() {
 
     setLoading(true)
     try {
+      
       const response = await fetch('https://backend.classmaster.uz/ariza-yuborish', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
