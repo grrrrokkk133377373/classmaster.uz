@@ -1,5 +1,7 @@
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
+import { Megaphone } from "lucide-react"
 
 export const metadata = {
   title: "ClassMaster - Ingliz tili biz bilan oson!",
@@ -20,6 +22,13 @@ export default function RootLayout({ children }) {
       </head>
       <body className="font-poppins">
         <ThemeProvider attribute="class" defaultTheme="light">
+          <Alert className="bg-yellow-400 border-none rounded-none text-center text-black">
+            <Megaphone className="h-4 w-4" />
+            <AlertTitle>Test Rejimi!</AlertTitle>
+            <AlertDescription>
+              Bu sayt hozirda test rejimida ishlamoqda va ma'lumotlar to'liq emas.
+            </AlertDescription>
+          </Alert>
           {children}
         </ThemeProvider>
       </body>

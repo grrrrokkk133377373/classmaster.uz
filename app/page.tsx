@@ -1,49 +1,26 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import Header from "@/components/header"
-import HeroSection from "@/components/hero-section"
-import Features from "@/components/features"
-import StudentResults from "@/components/student-results"
-import News from "@/components/news"
-import Statistics from "@/components/statistics"
-import Enrollment from "@/components/enrollment"
-import Footer from "@/components/footer"
-import SocialSidebar from "@/components/social-sidebar"
-import { AnimatePresence } from "framer-motion"
-import LoadingScreen from "@/components/loading-screen"
+import { Button } from "@/components/ui/button"
+import { Settings } from "lucide-react"
+import Link from "next/link"
 
 export default function Home() {
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    // Simulate loading time
-    const timer = setTimeout(() => {
-      setIsLoading(false)
-    }, 2000)
-
-    return () => clearTimeout(timer)
-  }, [])
-
   return (
-    <main className="relative overflow-x-hidden">
-      <AnimatePresence>
-        {isLoading ? (
-          <LoadingScreen key="loading" />
-        ) : (
-          <>
-            <Header />
-            <SocialSidebar />
-            <HeroSection />
-            <Features />
-            <Statistics />
-            <StudentResults />
-            <News />
-            <Enrollment />
-            <Footer />
-          </>
-        )}
-      </AnimatePresence>
+    <main className="relative overflow-hidden bg-gray-900 text-white min-h-screen flex flex-col items-center justify-center text-center p-4">
+      <div className="animate-spin-slow mb-8">
+        <Settings className="h-24 w-24 text-yellow-400" />
+      </div>
+      <h1 className="text-4xl md:text-5xl font-bold mb-4">
+        Web sahifa ishlash jarayonida
+      </h1>
+      <p className="text-lg text-gray-300 mb-8 max-w-xl">
+        Saytimiz tez orada to'liq ishga tushadi. Hozirda siz kurslarimizga ro'yxatdan o'tishingiz mumkin.
+      </p>
+      <Link href="/classmasterga-ariza-topshirish">
+        <Button size="lg" className="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-10 py-6 text-lg">
+          Kursga Yozilish
+        </Button>
+      </Link>
     </main>
   )
 }
