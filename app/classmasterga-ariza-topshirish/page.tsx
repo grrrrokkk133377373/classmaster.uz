@@ -20,25 +20,6 @@ export default function ApplicationPage() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
-    if (!name.trim() || name.trim().length < 5) {
-        toast({
-            variant: "destructive",
-            title: "Ism Familiya Xato",
-            description: "Iltimos, ism-familiyangizni to'g'ri va to'liq kiriting (kamida 5 belgi).",
-        });
-        return;
-    }
-    
-    const unmaskedPhone = phone.replace(/[\s+()]/g, '');
-    if (unmaskedPhone.length !== 12) {
-        toast({
-            variant: "destructive",
-            title: "Telefon Raqam Xato",
-            description: "Iltimos, telefon raqamini to'liq kiriting.",
-        });
-        return;
-    }
-
     setLoading(true)
     try {
       
