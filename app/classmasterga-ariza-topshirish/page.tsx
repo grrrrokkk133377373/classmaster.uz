@@ -63,7 +63,7 @@ export default function ApplicationPage() {
         <div className="mb-8 text-center">
             <a href="/">
                 <Image
-                src="/logo.png"
+                src="https://classmaster.netlify.app/front/img/logo_white.png"
                 alt="ClassMaster"
                 width={150}
                 height={60}
