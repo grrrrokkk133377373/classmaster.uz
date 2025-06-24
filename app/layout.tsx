@@ -109,7 +109,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "name": "ClassMaster",
               "alternateName": "ClassMaster.uz",
               "url": "https://classmaster.uz",
-              "logo": "https://classmaster.netlify.app/front/img/logo_white.png",
+              "logo": "https://classmaster.uz/logo.png",
               "description": "Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz. Fanlar va IT kelajak kasblarini o'qituvchi professional ta'lim markazi.",
               "address": {
                 "@type": "PostalAddress",

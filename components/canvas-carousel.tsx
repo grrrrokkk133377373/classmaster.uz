@@ -10,11 +10,8 @@ interface CanvasCarouselProps {
 export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const particlesRef = useRef<Particle[]>([])
-  const backgroundColorsRef = useRef<string[]>([
-    "#FFCC00", // Yellow for slide 1
-    "#1e2a3b", // Dark blue for slide 2
-    "#3a1e3b", // Purple for slide 3
-  ])
+  const shapesRef = useRef<Shape[]>([])
+  const mouseRef = useRef({ x: 0, y: 0, active: false })
 
   class Particle {
     x: number
@@ -31,13 +28,13 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
     constructor(canvas: HTMLCanvasElement) {
       this.x = Math.random() * canvas.width
       this.y = Math.random() * canvas.height
-      this.size = Math.random() * 3 + 1
-      this.maxSize = Math.random() * 7 + 3
-      this.speedX = Math.random() * 2 - 1
-      this.speedY = Math.random() * 2 - 1
+      this.size = Math.random() * 2 + 0.5
+      this.maxSize = Math.random() * 4 + 2
+      this.speedX = Math.random() * 0.5 - 0.25
+      this.speedY = Math.random() * 0.5 - 0.25
       this.color = "#ffffff"
-      this.opacity = Math.random() * 0.5 + 0.1
-      this.growthSpeed = Math.random() * 0.1 + 0.05
+      this.opacity = Math.random() * 0.3 + 0.1
+      this.growthSpeed = Math.random() * 0.05 + 0.02
       this.growing = Math.random() > 0.5
     }
 
@@ -70,7 +67,7 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
         }
       } else {
         this.size -= this.growthSpeed
-        if (this.size <= 1) {
+        if (this.size <= 0.5) {
           this.growing = true
         }
       }
@@ -86,6 +83,74 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
     }
   }
 
+  class Shape {
+    x: number
+    y: number
+    size: number
+    speedX: number
+    speedY: number
+    rotation: number
+    rotationSpeed: number
+    type: 'circle' | 'square' | 'triangle'
+    color: string
+    opacity: number
+
+    constructor(canvas: HTMLCanvasElement) {
+      this.x = Math.random() * canvas.width
+      this.y = Math.random() * canvas.height
+      this.size = Math.random() * 60 + 20
+      this.speedX = Math.random() * 0.3 - 0.15
+      this.speedY = Math.random() * 0.3 - 0.15
+      this.rotation = Math.random() * Math.PI * 2
+      this.rotationSpeed = (Math.random() - 0.5) * 0.02
+      this.type = ['circle', 'square', 'triangle'][Math.floor(Math.random() * 3)] as 'circle' | 'square' | 'triangle'
+      this.color = `hsl(${Math.random() * 60 + 200}, 70%, 60%)`
+      this.opacity = Math.random() * 0.1 + 0.05
+    }
+
+    update(canvas: HTMLCanvasElement) {
+      this.x += this.speedX
+      this.y += this.speedY
+      this.rotation += this.rotationSpeed
+
+      // Bounce off edges
+      if (this.x > canvas.width + this.size) this.x = -this.size
+      else if (this.x < -this.size) this.x = canvas.width + this.size
+
+      if (this.y > canvas.height + this.size) this.y = -this.size
+      else if (this.y < -this.size) this.y = canvas.height + this.size
+    }
+
+    draw(ctx: CanvasRenderingContext2D) {
+      ctx.save()
+      ctx.translate(this.x, this.y)
+      ctx.rotate(this.rotation)
+      ctx.globalAlpha = this.opacity
+      ctx.fillStyle = this.color
+
+      switch (this.type) {
+        case 'circle':
+          ctx.beginPath()
+          ctx.arc(0, 0, this.size, 0, Math.PI * 2)
+          ctx.fill()
+          break
+        case 'square':
+          ctx.fillRect(-this.size, -this.size, this.size * 2, this.size * 2)
+          break
+        case 'triangle':
+          ctx.beginPath()
+          ctx.moveTo(0, -this.size)
+          ctx.lineTo(-this.size, this.size)
+          ctx.lineTo(this.size, this.size)
+          ctx.closePath()
+          ctx.fill()
+          break
+      }
+
+      ctx.restore()
+    }
+  }
+
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -93,104 +158,72 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    // Set canvas size
+    // Set canvas size to full document height
     const handleResize = () => {
       canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+      canvas.height = Math.max(window.innerHeight, document.body.scrollHeight)
     }
 
     handleResize()
     window.addEventListener("resize", handleResize)
 
+    // Mouse move interactivity
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = canvas.getBoundingClientRect()
+      mouseRef.current.x = e.clientX - rect.left
+      mouseRef.current.y = e.clientY - rect.top
+      mouseRef.current.active = true
+    }
+    const handleMouseLeave = () => {
+      mouseRef.current.active = false
+    }
+    canvas.addEventListener("mousemove", handleMouseMove)
+    canvas.addEventListener("mouseleave", handleMouseLeave)
+
     // Create particles
     if (particlesRef.current.length === 0) {
-      for (let i = 0; i < 150; i++) {
+      for (let i = 0; i < 100; i++) {
         particlesRef.current.push(new Particle(canvas))
       }
     }
 
-    // Animation variables
-    let currentColorIndex = currentSlide
-    let targetColorIndex = currentSlide
-    let currentColor = backgroundColorsRef.current[currentColorIndex]
-    let targetColor = backgroundColorsRef.current[targetColorIndex]
-    let transitionProgress = 0
-    const transitionSpeed = 0.02
-
-    // Add gradient and pattern
-    const createBackground = (ctx, canvas, color) => {
-      // Create gradient
-      const gradient = ctx.createRadialGradient(
-        canvas.width / 2,
-        canvas.height / 2,
-        0,
-        canvas.width / 2,
-        canvas.height / 2,
-        canvas.width,
-      )
-
-      const colorObj = hexToRgb(color)
-      if (!colorObj) return color
-
-      // Make the center slightly lighter
-      const r = Math.min(255, colorObj.r + 30)
-      const g = Math.min(255, colorObj.g + 30)
-      const b = Math.min(255, colorObj.b + 30)
-
-      gradient.addColorStop(0, `rgb(${r}, ${g}, ${b})`)
-      gradient.addColorStop(1, color)
-
-      return gradient
+    // Create floating shapes
+    if (shapesRef.current.length === 0) {
+      for (let i = 0; i < 8; i++) {
+        shapesRef.current.push(new Shape(canvas))
+      }
     }
 
     // Animation function
     const animate = () => {
       if (!canvas || !ctx) return
 
-      // Handle color transition
-      if (targetColorIndex !== currentColorIndex || transitionProgress < 1) {
-        transitionProgress += transitionSpeed
-        if (transitionProgress >= 1) {
-          currentColorIndex = targetColorIndex
-          currentColor = backgroundColorsRef.current[currentColorIndex]
-          transitionProgress = 0
-        }
-      }
+      // Create beautiful gradient background
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height)
+      gradient.addColorStop(0, "#0f172a") // Dark blue
+      gradient.addColorStop(0.3, "#1e293b") // Slate
+      gradient.addColorStop(0.7, "#334155") // Slate 700
+      gradient.addColorStop(1, "#475569") // Slate 600
 
-      // Update target color when slide changes
-      if (targetColorIndex !== currentSlide) {
-        targetColorIndex = currentSlide
-        targetColor = backgroundColorsRef.current[targetColorIndex]
-        transitionProgress = 0
-      }
-
-      // Interpolate between colors during transition
-      let displayColor = currentColor
-      if (transitionProgress > 0 && transitionProgress < 1) {
-        const startColor = hexToRgb(currentColor)
-        const endColor = hexToRgb(targetColor)
-        if (startColor && endColor) {
-          const r = Math.floor(startColor.r + (endColor.r - startColor.r) * transitionProgress)
-          const g = Math.floor(startColor.g + (endColor.g - startColor.g) * transitionProgress)
-          const b = Math.floor(startColor.b + (endColor.b - startColor.b) * transitionProgress)
-          displayColor = `rgb(${r}, ${g}, ${b})`
-        }
-      }
-
-      // Clear canvas and set background
-      const background = createBackground(ctx, canvas, displayColor)
-      ctx.fillStyle = background
+      ctx.fillStyle = gradient
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-      // Add pattern overlay
-      ctx.fillStyle = "rgba(255, 255, 255, 0.03)"
-      for (let i = 0; i < canvas.width; i += 20) {
-        for (let j = 0; j < canvas.height; j += 20) {
-          if ((i + j) % 40 === 0) {
-            ctx.fillRect(i, j, 10, 10)
-          }
-        }
-      }
+      // Add subtle radial gradient overlay
+      const radialGradient = ctx.createRadialGradient(
+        canvas.width * 0.7, canvas.height * 0.3, 0,
+        canvas.width * 0.7, canvas.height * 0.3, canvas.width * 0.8
+      )
+      radialGradient.addColorStop(0, "rgba(59, 130, 246, 0.1)") // Blue
+      radialGradient.addColorStop(1, "rgba(59, 130, 246, 0)")
+
+      ctx.fillStyle = radialGradient
+      ctx.fillRect(0, 0, canvas.width, canvas.height)
+
+      // Draw floating shapes
+      shapesRef.current.forEach((shape) => {
+        shape.update(canvas)
+        shape.draw(ctx)
+      })
 
       // Draw and update particles
       particlesRef.current.forEach((particle) => {
@@ -198,8 +231,24 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
         particle.draw(ctx)
       })
 
+      // Interactivity: highlight particles near mouse
+      if (mouseRef.current.active) {
+        particlesRef.current.forEach((particle) => {
+          const dx = particle.x - mouseRef.current.x
+          const dy = particle.y - mouseRef.current.y
+          const dist = Math.sqrt(dx * dx + dy * dy)
+          if (dist < 120) {
+            ctx.beginPath()
+            ctx.arc(particle.x, particle.y, particle.size * 3, 0, Math.PI * 2)
+            ctx.strokeStyle = "rgba(59, 130, 246, 0.3)"
+            ctx.lineWidth = 1.5
+            ctx.stroke()
+          }
+        })
+      }
+
       // Draw connections between particles
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.05)"
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.03)"
       ctx.lineWidth = 0.5
       for (let i = 0; i < particlesRef.current.length; i++) {
         for (let j = i + 1; j < particlesRef.current.length; j++) {
@@ -207,7 +256,7 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
           const dy = particlesRef.current[i].y - particlesRef.current[j].y
           const distance = Math.sqrt(dx * dx + dy * dy)
 
-          if (distance < 100) {
+          if (distance < 80) {
             ctx.beginPath()
             ctx.moveTo(particlesRef.current[i].x, particlesRef.current[i].y)
             ctx.lineTo(particlesRef.current[j].x, particlesRef.current[j].y)
@@ -223,6 +272,8 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
 
     return () => {
       window.removeEventListener("resize", handleResize)
+      canvas.removeEventListener("mousemove", handleMouseMove)
+      canvas.removeEventListener("mouseleave", handleMouseLeave)
       cancelAnimationFrame(animationId)
     }
   }, [currentSlide])
@@ -230,22 +281,10 @@ export default function CanvasCarousel({ currentSlide }: CanvasCarouselProps) {
   return (
     <motion.canvas
       ref={canvasRef}
-      className="absolute inset-0 z-0"
+      className="fixed inset-0 z-0"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 1 }}
     />
   )
-}
-
-// Helper function to convert hex color to RGB
-function hexToRgb(hex: string) {
-  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)
-  return result
-    ? {
-        r: Number.parseInt(result[1], 16),
-        g: Number.parseInt(result[2], 16),
-        b: Number.parseInt(result[3], 16),
-      }
-    : null
 }

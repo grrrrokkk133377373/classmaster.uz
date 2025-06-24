@@ -5,6 +5,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
 import { GraduationCap, Code, Globe, MapPin, Phone } from "lucide-react"
+import CanvasCarousel from "@/components/canvas-carousel"
 
 const features = [
   {
@@ -45,23 +46,11 @@ const courses = [
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 overflow-hidden">
-      {/* Canvas/SVG Animated Background */}
-      <div className="absolute inset-0 -z-10">
-        <svg width="100%" height="100%" className="w-full h-full">
-          <defs>
-            <radialGradient id="bg1" cx="50%" cy="50%" r="80%">
-              <stop offset="0%" stopColor="#fde047" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#facc15" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <circle cx="70%" cy="30%" r="400" fill="url(#bg1)" />
-        </svg>
-        <div className="absolute top-0 left-0 w-full h-full backdrop-blur-2xl" />
-      </div>
-
+    <main className="relative min-h-screen overflow-hidden">
+      {/* Canvas Animated Background */}
+      <CanvasCarousel currentSlide={0} />
       {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center text-center py-24 px-4 relative z-10">
+      <section className="flex flex-col items-center justify-center text-center py-24 px-4 relative z-10 min-h-[70vh]">
         <motion.div initial={{ opacity: 0, y: -40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
           <Image src="/logo-white.png" alt="ClassMaster" width={180} height={70} className="mx-auto drop-shadow-xl" priority />
           <h1 className="mt-8 text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-yellow-400 via-yellow-200 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg">
