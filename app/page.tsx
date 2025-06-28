@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
-import { GraduationCap, Code, Globe, MapPin, Phone, Trophy, Star, Award, Target } from "lucide-react"
+import { GraduationCap, Code, Globe, MapPin, Phone, Trophy, Star, Award, Target, Users, Layers } from "lucide-react"
 import CanvasCarousel from "@/components/canvas-carousel"
 import { useRef, useEffect, useState } from "react"
 
@@ -95,7 +95,13 @@ export default function Home() {
   }, []);
 
   return (
-    <main ref={containerRef} className="relative min-h-screen overflow-hidden">
+    <main ref={containerRef} className="relative min-h-screen overflow-hidden pt-28">
+      {/* Animated gradient/parallax background decor */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute left-0 top-0 w-[600px] h-[600px] bg-gradient-to-br from-yellow-300/30 via-pink-300/20 to-blue-400/20 rounded-full blur-3xl animate-pulse" style={{ filter: 'blur(80px)' }} />
+        <div className="absolute right-0 top-0 w-[400px] h-[400px] bg-gradient-to-tr from-blue-400/30 to-pink-400/10 rounded-full blur-2xl animate-pulse" style={{ filter: 'blur(60px)' }} />
+        <div className="absolute left-1/2 bottom-0 w-[700px] h-[300px] bg-gradient-to-tl from-pink-400/20 to-yellow-300/10 rounded-full blur-3xl animate-pulse" style={{ filter: 'blur(100px)', transform: 'translateX(-50%)' }} />
+      </div>
       {/* Mouse-following light */}
       <div
         className="pointer-events-none fixed left-0 top-0 w-full h-full z-0"
@@ -107,8 +113,10 @@ export default function Home() {
       {/* Canvas Animated Background */}
       <CanvasCarousel currentSlide={0} />
       {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center text-center py-24 px-4 relative z-10 min-h-[70vh]">
-        <motion.div initial={{ opacity: 0, y: -40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
+      <section className="flex flex-col items-center justify-center text-center py-28 px-4 relative z-10 min-h-[70vh]">
+        {/* SVG/Blur background decor */}
+        <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-br from-yellow-200/30 via-pink-200/20 to-blue-200/20 rounded-full blur-3xl opacity-70 -z-10" />
+        <motion.div initial={{ opacity: 0, y: -60 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} viewport={{ once: true }}>
           <Image src="/logo-white.png" alt="ClassMaster" width={180} height={70} className="mx-auto drop-shadow-xl" priority />
           <h1 className="mt-8 text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-yellow-400 via-yellow-200 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg">
             ClassMaster
@@ -116,16 +124,44 @@ export default function Home() {
           <p className="mt-4 text-lg md:text-2xl text-gray-200 max-w-2xl mx-auto font-medium drop-shadow">
             Turtkul tumanidagi zamonaviy o'quv markazi: ingliz tili, IT, matematika va kelajak kasblari uchun eng yaxshi tanlov!
           </p>
+          {/* Animated badges */}
+          <div className="flex flex-wrap justify-center gap-4 mt-8 mb-4 animate-fadein">
+            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-yellow-300/20 text-yellow-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Users className="w-5 h-5 animate-bounce" /> 1000+ o‘quvchi</span>
+            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-blue-300/20 text-blue-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Layers className="w-5 h-5 animate-spin-slow" /> 10+ yo‘nalish</span>
+            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-pink-300/20 text-pink-200 font-bold text-lg shadow hover:scale-105 transition-transform"><GraduationCap className="w-5 h-5 animate-pulse" /> Professional ustozlar</span>
+            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-green-300/20 text-green-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Trophy className="w-5 h-5 animate-bounce" /> Olimpiada natijalari</span>
+          </div>
           <Link href="/classmasterga-ariza-topshirish">
-            <Button size="lg" className="mt-8 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold shadow-xl px-10 py-6 text-lg rounded-full">
+            <Button size="lg" className="mt-6 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold shadow-xl px-10 py-6 text-lg rounded-full">
               Ariza Topshirish
             </Button>
           </Link>
         </motion.div>
+        {/* Why ClassMaster section */}
+        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} viewport={{ once: true }} className="mt-16 max-w-3xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-yellow-200 mb-8 drop-shadow">Nima uchun <span className="text-white">ClassMaster?</span></h2>
+          <div className="flex flex-col md:flex-row gap-8 justify-center">
+            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
+              <GraduationCap className="w-10 h-10 text-yellow-300 mb-3 animate-bounce" />
+              <h3 className="text-lg font-bold text-yellow-200 mb-2">Professional ustozlar</h3>
+              <p className="text-gray-200 text-base">Har bir yo‘nalishda tajribali va sertifikatlangan o‘qituvchilar.</p>
+            </div>
+            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
+              <Trophy className="w-10 h-10 text-green-300 mb-3 animate-pulse" />
+              <h3 className="text-lg font-bold text-green-200 mb-2">Olimpiada natijalari</h3>
+              <p className="text-gray-200 text-base">O‘quvchilarimiz respublika va xalqaro olimpiadalarda yuqori natijalarga erishmoqda.</p>
+            </div>
+            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
+              <Layers className="w-10 h-10 text-blue-300 mb-3 animate-spin-slow" />
+              <h3 className="text-lg font-bold text-blue-200 mb-2">10+ yo‘nalish</h3>
+              <p className="text-gray-200 text-base">IT, ingliz tili, matematika, fanlar va zamonaviy kasblar uchun keng imkoniyatlar.</p>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* Features Section */}
-      <section className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-3 gap-8 z-10 relative">
+      <section className="max-w-5xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-10 z-10 relative">
         {features.map((f, i) => (
           <motion.div
             key={f.title}
@@ -143,7 +179,7 @@ export default function Home() {
       </section>
 
       {/* Olympiad Section - Different Style */}
-      <section className="relative py-20 bg-gradient-to-br from-purple-900/40 via-indigo-900/40 to-purple-900/40 backdrop-blur-sm">
+      <section className="relative py-24 bg-gradient-to-br from-purple-900/60 via-indigo-900/40 to-purple-900/60 backdrop-blur-2xl shadow-2xl rounded-3xl mx-2 my-12">
         <div className="max-w-6xl mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -216,7 +252,7 @@ export default function Home() {
       </section>
 
       {/* Courses Section */}
-      <section className="relative max-w-7xl mx-auto px-4 py-24 z-10">
+      <section className="relative max-w-7xl mx-auto px-4 py-28 z-10">
         {/* Decorative background gradient and shapes */}
         <div className="absolute inset-0 pointer-events-none select-none z-0">
           <div className="absolute -top-32 -left-32 w-96 h-96 bg-gradient-to-br from-blue-400/30 to-pink-400/10 rounded-full blur-3xl" />
@@ -260,7 +296,7 @@ export default function Home() {
       </section>
 
       {/* Footer with Contact & Maps */}
-      <footer className="w-full mt-24 bg-gradient-to-br from-[#1e193a]/95 via-[#2e026d]/90 to-[#232b4d]/95 rounded-t-[3.5rem] shadow-2xl pt-20 pb-10 px-4 flex flex-col items-center relative z-20 overflow-hidden">
+      <footer className="w-full mt-32 bg-gradient-to-br from-[#1e193a]/95 via-[#2e026d]/90 to-[#232b4d]/95 rounded-t-[3.5rem] shadow-2xl pt-24 pb-12 px-4 flex flex-col items-center relative z-20 overflow-hidden">
         <FooterDecor />
         <div className="max-w-7xl w-full mx-auto flex flex-col md:flex-row gap-16 items-center justify-between relative z-10">
           {/* Contact Info - Floating Panel */}

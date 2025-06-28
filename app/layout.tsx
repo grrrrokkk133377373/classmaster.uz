@@ -2,6 +2,12 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Megaphone } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
+import { Menu, X, Home, FileText, Trophy } from "lucide-react"
+import { useState } from "react"
+import GlassNav from "@/components/glass-nav"
+// import { motion } from "framer-motion"
 
 export const metadata = {
   title: {
@@ -212,9 +218,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
       </head>
-      <body className="font-poppins">
+      <body className="font-poppins bg-[#181a2a]">
         <ThemeProvider attribute="class" defaultTheme="light">
-          {children}
+          <GlassNav />
+          <main>
+            {children}
+          </main>
         </ThemeProvider>
       </body>
     </html>
