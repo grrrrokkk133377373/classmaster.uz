@@ -64,6 +64,19 @@ const olympiadFeatures = [
   }
 ]
 
+const MAPS_URL = "https://www.google.com/maps/place/ClassMaster/@41.5526269,60.9949421,17z"
+
+// Decorative SVG background for footer
+function FooterDecor() {
+  return (
+    <svg className="absolute left-0 top-0 w-full h-full z-0" width="100%" height="100%" viewBox="0 0 1440 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="200" cy="350" rx="180" ry="80" fill="#facc15" fillOpacity="0.08" />
+      <ellipse cx="1240" cy="80" rx="160" ry="60" fill="#818cf8" fillOpacity="0.10" />
+      <ellipse cx="900" cy="350" rx="120" ry="50" fill="#f472b6" fillOpacity="0.10" />
+    </svg>
+  )
+}
+
 export default function Home() {
   // Mouse-following light effect
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
@@ -246,39 +259,64 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Location & Contact Section */}
-      <section className="max-w-4xl mx-auto px-4 py-16">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="relative bg-gradient-to-br from-blue-900/60 via-yellow-900/30 to-pink-900/40 rounded-3xl shadow-2xl p-10 flex flex-col md:flex-row items-center gap-10 backdrop-blur-2xl border-2 border-yellow-200/30"
-        >
-          <div className="flex-1 flex flex-col gap-4 text-center md:text-left">
-            <h3 className="text-2xl font-extrabold text-yellow-300 mb-2 drop-shadow flex items-center gap-2 justify-center md:justify-start">
-              <MapPin className="h-7 w-7 text-yellow-300 animate-pulse" /> Turtkul, Qoraqalpog'iston
+      {/* Footer with Contact & Maps */}
+      <footer className="w-full mt-24 bg-gradient-to-br from-[#1e193a]/95 via-[#2e026d]/90 to-[#232b4d]/95 rounded-t-[3.5rem] shadow-2xl pt-20 pb-10 px-4 flex flex-col items-center relative z-20 overflow-hidden">
+        <FooterDecor />
+        <div className="max-w-7xl w-full mx-auto flex flex-col md:flex-row gap-16 items-center justify-between relative z-10">
+          {/* Contact Info - Floating Panel */}
+          <section className="flex-1 flex flex-col gap-8 items-center md:items-start bg-gradient-to-br from-yellow-200/30 via-white/10 to-pink-200/20 shadow-2xl rounded-[2.5rem] px-10 py-12 md:py-16 border-0 md:ml-8 backdrop-blur-2xl">
+            <h3 className="text-4xl font-black text-yellow-300 mb-2 flex items-center gap-4 drop-shadow-lg">
+              <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-yellow-100/30 shadow-lg"><MapPin className="h-10 w-10 text-yellow-400 animate-pulse" /></span>
+              Turtkul, Qoraqalpog'iston
             </h3>
-            <p className="text-gray-100/90">ClassMaster o'quv markazi, Turtkul tumani, Qoraqalpog'iston Respublikasi</p>
-            <div className="flex flex-col gap-2 mt-3 text-lg">
-              <span className="inline-flex items-center gap-2 text-yellow-200"><Phone className="h-5 w-5" /> +998 33 532 55 00</span>
-              <span className="inline-flex items-center gap-2 text-yellow-200"><Phone className="h-5 w-5" /> +998 95 899 55 00</span>
-              <span className="inline-flex items-center gap-2 text-blue-200"><Globe className="h-5 w-5" /> <a href="https://classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">classmaster.uz</a></span>
-              <span className="inline-flex items-center gap-2 text-pink-200"><Trophy className="h-5 w-5 animate-spin-slow" /> <a href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">olimpiada.classmaster.uz</a></span>
+            <p className="text-gray-100/90 mb-4 text-xl font-medium">ClassMaster o'quv markazi, Turtkul tumani, Qoraqalpog'iston Respublikasi</p>
+            <div className="flex flex-wrap gap-4 mt-2">
+              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998335325500">+998 33 532 55 00</a></span>
+              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998958995500">+998 95 899 55 00</a></span>
+              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-blue-200/20 text-blue-200 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Globe className="h-8 w-8" /> <a href="https://classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">classmaster.uz</a></span>
+              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-pink-200/20 text-pink-200 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Trophy className="h-8 w-8 animate-spin-slow" /> <a href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">olimpiada.classmaster.uz</a></span>
             </div>
+          </section>
+          {/* Google Maps - Floating Neon Panel */}
+          <section className="flex-1 flex items-center justify-center w-full max-w-2xl mx-auto md:mx-0">
+            <div className="relative w-full h-[500px] sm:h-[340px] md:h-[500px] rounded-[3rem] overflow-hidden shadow-[0_8px_64px_0_rgba(250,204,21,0.10)] to-pink-200/20 group hover:scale-[1.03] transition-transform" style={{boxShadow:'0 0 0 6px #facc15, 0 0 80px 0 #818cf8'}}>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.7676941358527!2d60.99494208561602!3d41.552626873463886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41dfd97ea5a1efa7%3A0x8604a00892a0aa97!2sClassMaster!5e0!3m2!1sru!2s!4v1751116457686!5m2!1sru!2s"
+                width="100%"
+                height="100%"
+                style={{ border: 0, borderRadius: 48, zIndex: 1 }}
+                allowFullScreen={true}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="ClassMaster Location"
+                className="relative z-1"
+              />
+              {/* Bottom overlay info */}
+              <div className="absolute bottom-0 left-0 w-full flex flex-col md:flex-row items-center justify-between gap-2 px-8 py-4 bg-gradient-to-t from-[#232b4d]/80 via-transparent to-transparent z-10 pointer-events-none">
+                <span className="text-lg md:text-xl font-bold text-yellow-200 pointer-events-auto">ClassMaster, Turtkul</span>
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="pointer-events-auto bg-gradient-to-r from-yellow-300 via-yellow-400 to-pink-400 text-gray-900 font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 hover:from-pink-300 hover:to-yellow-400 transition-all text-base flex items-center gap-2 mt-2 md:mt-0"
+                >
+                  To'liq xarita
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+        {/* Footer bottom */}
+        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4 mt-10 pt-8 border-t border-white/10 relative z-10">
+          <div className="flex items-center gap-3">
+            <Image src="/logo-white.png" alt="ClassMaster" width={60} height={24} className="rounded" />
+            <span className="text-gray-400 text-sm">© {new Date().getFullYear()} <a href="https://classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">ClassMaster.uz</a></span>
           </div>
-          <div className="flex-1 flex justify-center">
-            <Image src="https://classmaster.netlify.app/front/img/logo_white.png" alt="ClassMaster logo" width={120} height={120} className="rounded-2xl shadow-lg bg-white/80 p-2" />
-          </div>
-        </motion.div>
-      </section>
-
-      {/* Footer */}
-      <footer className="w-full py-8 flex flex-col items-center gap-2 bg-gradient-to-t from-gray-900/80 to-transparent">
-        <Image src="/logo-white.png" alt="ClassMaster" width={100} height={40} className="mb-2" />
-        <p className="text-gray-400 text-sm">© {new Date().getFullYear()} ClassMaster.uz — Turtkul tumanidagi zamonaviy o'quv markazi</p>
-        <p className="text-purple-300 text-sm">Olimpiada markazi: olimpiada.classmaster.uz</p>
+          <span className="text-pink-300 text-sm">Olimpiada markazi: <a href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">olimpiada.classmaster.uz</a></span>
+        </div>
       </footer>
     </main>
   )
 }
+

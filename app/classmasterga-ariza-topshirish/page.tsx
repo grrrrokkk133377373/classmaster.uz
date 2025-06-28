@@ -156,7 +156,7 @@ export default function ApplicationPage() {
                     <strong>Manzil:</strong> Qoraqalpog'iston Respublikasi Turtkul tumani
                   </p>
                   <p className="text-gray-700">
-                    <strong>Telefon:</strong> +998 XX XXX XX XX
+                    <strong>Telefon:</strong> +998 95 899 55 00
                   </p>
                   <p className="text-gray-700">
                     <strong>Email:</strong> info@classmaster.uz
