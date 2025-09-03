@@ -4,11 +4,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { useToast } from "@/components/ui/use-toast"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import Image from "next/image"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { PhoneInput } from "@/components/ui/phone-input"
-import { Phone, User, MapPin, GraduationCap, Clock } from "lucide-react"
+import { Phone, User, MapPin, GraduationCap, Clock, BookOpen, Users } from "lucide-react"
 import {
   AlertDialog,
   AlertDialogContent,
@@ -18,33 +19,91 @@ import {
 } from "@/components/ui/alert-dialog"
 import Head from "next/head"
 
+// Subjects and Teachers Data
+const subjects = [
+  "Ingiliz tili",
+  "Rus tili",
+  "Nemis tili",
+  "Turk tili",
+  "Xitoy tili",
+  "Matematika",
+  "Boshlangich ta'lim",
+  "Dasturlash"
+]
+
+const teachers = [
+  { name: "Jumabayeva Go'zal", subjects: ["Rus tili", "Turk tili"] },
+  { name: "Baldabayev Sanjar", subjects: ["Nemis tili"] },
+  { name: "Abdushukurova Komila", subjects: ["Rus tili"] },
+  { name: "Utepbergenova Aynura", subjects: ["Rus tili"] },
+  { name: "Abdullayeva Komila", subjects: ["Fizika", "Matematika"] },
+  { name: "Madraimova Ozoda", subjects: ["Ingiliz tili"] },
+  { name: "Maxmudov Temur", subjects: ["Ingiliz tili"] },
+  { name: "Palvanova Gullola", subjects: ["Ingiliz tili"] },
+  { name: "Nazarova Dinara", subjects: ["Ingiliz tili"] },
+  { name: "Ro'zimbayev Odilbek", subjects: ["Matematika"] },
+  { name: "Sadullayev Ixtiyor", subjects: ["Dasturlash"] },
+  { name: "Iskandarov Ilhomjon", subjects: ["Dasturlash"] },
+  { name: "Allaberganova Muqaddas", subjects: ["Boshlangich ta'lim"] },
+  { name: "Samandarov Farrux", subjects: ["Ingiliz tili"] },
+  { name: "Matyaqubova Zulfiya", subjects: ["Boshlangich ta'lim"] },
+  { name: "Saparova Feruza", subjects: ["Boshlangich ta'lim"] },
+  { name: "Nuriyeva Nasiba", subjects: ["Boshlangich ta'lim"] },
+  { name: "Alimov Jamshid", subjects: ["Dasturlash"] },
+  { name: "Babajonov Sodiqjon", subjects: ["Xitoy tili"] },
+  { name: "Allashukurova Malika", subjects: ["Ingiliz tili"] }
+]
+
 export default function ApplicationPage() {
   const { toast } = useToast()
   const router = useRouter()
   const [loading, setLoading] = useState(false)
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
+  const [selectedSubject, setSelectedSubject] = useState("");
+  const [selectedTeacher, setSelectedTeacher] = useState("");
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+
+  // Get available teachers for selected subject
+  const getAvailableTeachers = (subject: string) => {
+    return teachers.filter(teacher => teacher.subjects.includes(subject));
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
+    if (!selectedSubject || !selectedTeacher) {
+      toast({
+        variant: "destructive",
+        title: "Xatolik!",
+        description: "Iltimos, fan va ustozni tanlang.",
+      })
+      return;
+    }
+
     setLoading(true)
     try {
-      
-      const response = await fetch('https://backend.classmaster.uz/ariza-yuborish', {
+
+      const response = await fetch('https://backend.classmaster.uz/api/apply/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, phone }),
+        body: JSON.stringify({
+          fullname: name,
+          phoneNumber: phone,
+          subject: selectedSubject,
+          teacherName: selectedTeacher
+        }),
       })
 
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.message || "Server bilan bog'lanishda xatolik yuz berdi.")
       }
-      
+
       setName("");
       setPhone("");
+      setSelectedSubject("");
+      setSelectedTeacher("");
       setShowSuccessModal(true);
 
     } catch (error) {
@@ -66,7 +125,7 @@ export default function ApplicationPage() {
         <meta name="keywords" content="classmasterga ariza, classmaster qabulga topshirish, turtkul ta'lim, qoraqalpog'iston o'quv markazi, ingliz tili kursi, IT kurslar, dasturlash" />
         <link rel="canonical" href="https://classmaster.uz/classmasterga-ariza-topshirish" />
       </Head>
-      
+
       <div className="min-h-screen bg-gray-50">
         {/* Header Section */}
         <div className="bg-white shadow-sm border-b">
@@ -120,6 +179,52 @@ export default function ApplicationPage() {
                         />
                       </div>
                     </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="subject" className="font-medium text-gray-700">Fan</label>
+                      <div className="relative">
+                        <BookOpen className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <Select value={selectedSubject} onValueChange={(value) => {
+                          setSelectedSubject(value);
+                          setSelectedTeacher(""); // Reset teacher when subject changes
+                        }}>
+                          <SelectTrigger className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0">
+                            <SelectValue placeholder="Fanni tanlang" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {subjects.map((subject) => (
+                              <SelectItem key={subject} value={subject}>
+                                {subject}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label htmlFor="teacher" className="font-medium text-gray-700">Ustoz</label>
+                      <div className="relative">
+                        <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <Select
+                          value={selectedTeacher}
+                          onValueChange={setSelectedTeacher}
+                          disabled={!selectedSubject}
+                        >
+                          <SelectTrigger className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0">
+                            <SelectValue placeholder={selectedSubject ? "Ustozni tanlang" : "Avval fanni tanlang"} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {selectedSubject && getAvailableTeachers(selectedSubject).map((teacher) => (
+                              <SelectItem key={teacher.name} value={teacher.name}>
+                                {teacher.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
                     <div className="space-y-2">
                       <label htmlFor="phone" className="font-medium text-gray-700">Telefon Raqam</label>
                       <div className="relative">
@@ -173,12 +278,14 @@ export default function ApplicationPage() {
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2 text-gray-700">
-                    <li>• Ingliz tili kurslari</li>
-                    <li>• IT va dasturlash</li>
+                    <li>• Ingliz tili</li>
+                    <li>• Rus tili</li>
+                    <li>• Nemis tili</li>
+                    <li>• Turk tili</li>
+                    <li>• Xitoy tili</li>
                     <li>• Matematika</li>
-                    <li>• Fizika</li>
-                    <li>• Kimyo</li>
-                    <li>• Kelajak kasblari</li>
+                    <li>• Boshlangich ta'lim</li>
+                    <li>• Dasturlash</li>
                   </ul>
                 </CardContent>
               </Card>
@@ -205,18 +312,18 @@ export default function ApplicationPage() {
             </h2>
             <div className="prose prose-gray max-w-none">
               <p className="text-gray-700 mb-4">
-                ClassMaster - Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz bo'lib, 
-                talabalar va o'quvchilarga sifatli ta'lim berish maqsadida tashkil etilgan. 
-                Bizning markazda ingliz tili, IT va dasturlash, matematika, fizika, kimyo kabi 
+                ClassMaster - Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz bo'lib,
+                talabalar va o'quvchilarga sifatli ta'lim berish maqsadida tashkil etilgan.
+                Bizning markazda ingliz tili, IT va dasturlash, matematika, fizika, kimyo kabi
                 muhim fanlar bo'yicha professional o'qituvchilar tomonidan darslar o'tiladi.
               </p>
               <p className="text-gray-700 mb-4">
-                ClassMasterga ariza topshirish orqali siz kurslarimizga ro'yxatdan o'tishingiz va 
-                kelajak kasblariga tayyorlashingiz mumkin. Turtkul tumanidagi eng yaxshi 
+                ClassMasterga ariza topshirish orqali siz kurslarimizga ro'yxatdan o'tishingiz va
+                kelajak kasblariga tayyorlashingiz mumkin. Turtkul tumanidagi eng yaxshi
                 ta'lim markazlaridan biri - ClassMaster.
               </p>
               <p className="text-gray-700">
-                Qabulga topshirish uchun yuqoridagi forma orqali arizangizni yuboring 
+                Qabulga topshirish uchun yuqoridagi forma orqali arizangizni yuboring
                 yoki to'g'ridan-to'g'ri biz bilan bog'laning. ClassMaster.uz - sizning kelajagingiz uchun!
               </p>
             </div>
