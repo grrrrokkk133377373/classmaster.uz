@@ -33,7 +33,7 @@ const subjects = [
 
 const teachers = [
   { name: "Jumabayeva Go'zal", subjects: ["Rus tili", "Turk tili"] },
-  { name: "Baldabayev Sanjar", subjects: ["Nemis tili"] },
+  { name: "Baltabayev Sanjar", subjects: ["Nemis tili"] },
   { name: "Abdushukurova Komila", subjects: ["Rus tili"] },
   { name: "Utepbergenova Aynura", subjects: ["Rus tili"] },
   { name: "Abdullayeva Komila", subjects: ["Fizika", "Matematika"] },
