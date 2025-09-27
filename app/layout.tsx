@@ -11,16 +11,16 @@ import GlassNav from "@/components/glass-nav"
 
 export const metadata = {
   title: {
-    default: "ClassMaster - Qoraqalpog'iston Respublikasi Turtkul Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi",
+    default: "ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi",
     template: "%s | ClassMaster"
   },
-  description: "ClassMaster - Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Ingliz tili, matematika, fizika, kimyo va dasturlash kurslari. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.",
+  description: "ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Ingliz tili, matematika, fizika, kimyo va dasturlash kurslari. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.",
   keywords: [
     "ClassMaster",
     "classmaster.uz",
     "olimpiada.classmaster.uz",
     "Qoraqalpog'iston",
-    "Turtkul",
+    "To'rtko'l",
     "o'quv markazi",
     "ta'lim markazi",
     "ingliz tili",
@@ -33,7 +33,7 @@ export const metadata = {
     "kelajak kasblari",
     "qabulga topshirish",
     "classmasterga ariza",
-    "turtkul ta'lim",
+    "To'rtko'l ta'lim",
     "qoraqalpog'iston ta'lim",
     "olimpiada",
     "olimpiada tayyorlov",
@@ -67,8 +67,8 @@ export const metadata = {
     locale: 'uz_UZ',
     url: 'https://classmaster.uz',
     siteName: 'ClassMaster',
-    title: 'ClassMaster - Qoraqalpog\'iston Respublikasi Turtkul Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi',
-    description: 'ClassMaster - Qoraqalpog\'iston Respublikasi Turtkul tumanidagi ilg\'or o\'quv markazi. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.',
+    title: "ClassMaster - Qoraqalpog\'iston Respublikasi To'rtko'l Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi",
+    description: "ClassMaster - Qoraqalpog\'iston Respublikasi To'rtko'l tumanidagi ilg\'or o\'quv markazi. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.",
     images: [
       {
         url: 'https://classmaster.netlify.app/front/img/logo_white.png',
@@ -80,8 +80,8 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'ClassMaster - Qoraqalpog\'iston Respublikasi Turtkul Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi',
-    description: 'ClassMaster - Qoraqalpog\'iston Respublikasi Turtkul tumanidagi ilg\'or o\'quv markazi. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.',
+    title: "ClassMaster - Qoraqalpog\'iston Respublikasi To'rtko'l Tumani | Fanlar, IT va Olimpiada Tayyorlov Markazi",
+    description: "ClassMaster - Qoraqalpog\'iston Respublikasi To'rtko'l tumanidagi ilg\'or o\'quv markazi. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi. Olimpiada.classmaster.uz domainida olimpiada tayyorlov dasturlari.",
     images: ['https://classmaster.netlify.app/front/img/logo_white.png'],
   },
   robots: {
@@ -117,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="https://classmaster.netlify.app/front/img/logo_white.png" />
         <link rel="apple-touch-icon" href="https://classmaster.netlify.app/front/img/logo_white.png" />
         <meta name="geo.region" content="UZ-QR" />
-        <meta name="geo.placename" content="Turtkul, Qoraqalpog'iston Respublikasi" />
+        <meta name="geo.placename" content="To'rtko'l, Qoraqalpog'iston Respublikasi" />
         <meta name="geo.position" content="41.5503;61.0000" />
         <meta name="ICBM" content="41.5503, 61.0000" />
         <meta name="yandex-verification" content="6409a9a44e1e06c7" />
@@ -147,13 +147,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               "alternateName": ["ClassMaster.uz", "Olimpiada.classmaster.uz"],
               "url": "https://classmaster.uz",
               "logo": "https://classmaster.uzhttps://classmaster.netlify.app/front/img/logo_white.png",
-              "description": "Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi.",
+              "description": "Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz. Fanlar, IT kelajak kasblari va olimpiada tayyorlov markazi.",
               "address": {
                 "@type": "PostalAddress",
                 "addressCountry": "UZ",
                 "addressRegion": "Qoraqalpog'iston Respublikasi",
-                "addressLocality": "Turtkul tumani",
-                "streetAddress": "Turtkul tumani"
+                "addressLocality": "To'rtko'l tumani",
+                "streetAddress": "To'rtko'l tumani"
               },
               "contactPoint": {
                 "@type": "ContactPoint",

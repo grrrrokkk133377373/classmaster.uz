@@ -158,7 +158,7 @@ export default function OlympiadPage() {
               </span>
               <span className="flex items-center gap-2">
                 <MapPin className="h-5 w-5 text-pink-400" />
-                Turtkul, Qoraqalpog'iston
+                To'rtko'l, Qoraqalpog'iston
               </span>
               <span className="flex items-center gap-2">
                 <Globe className="h-5 w-5 text-pink-400" />

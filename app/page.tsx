@@ -122,12 +122,12 @@ export default function Home() {
             ClassMaster
           </h1>
           <p className="mt-4 text-lg md:text-2xl text-gray-200 max-w-2xl mx-auto font-medium drop-shadow">
-            Turtkul tumanidagi zamonaviy o'quv markazi: ingliz tili, IT, matematika va kelajak kasblari uchun eng yaxshi tanlov!
+            To'rtko'l tumanidagi zamonaviy o'quv markazi: ingliz tili, IT, matematika va kelajak kasblari uchun eng yaxshi tanlov!
           </p>
           {/* Animated badges */}
           <div className="flex flex-wrap justify-center gap-4 mt-8 mb-4 animate-fadein">
             <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-yellow-300/20 text-yellow-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Users className="w-5 h-5 animate-bounce" /> 1000+ o‘quvchi</span>
-            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-blue-300/20 text-blue-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Layers className="w-5 h-5 animate-spin-slow" /> 10+ yo‘nalish</span>
+            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-blue-300/20 text-blue-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Layers className="w-5 h-5 animate-spin-slow" /> Chet tillariga yo'naltirilgan</span>
             <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-pink-300/20 text-pink-200 font-bold text-lg shadow hover:scale-105 transition-transform"><GraduationCap className="w-5 h-5 animate-pulse" /> Professional ustozlar</span>
             <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-green-300/20 text-green-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Trophy className="w-5 h-5 animate-bounce" /> Olimpiada natijalari</span>
           </div>
@@ -153,7 +153,7 @@ export default function Home() {
             </div>
             <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
               <Layers className="w-10 h-10 text-blue-300 mb-3 animate-spin-slow" />
-              <h3 className="text-lg font-bold text-blue-200 mb-2">10+ yo‘nalish</h3>
+              <h3 className="text-lg font-bold text-blue-200 mb-2">Chet tillariga yo'naltirilgan kurslar</h3>
               <p className="text-gray-200 text-base">IT, ingliz tili, matematika, fanlar va zamonaviy kasblar uchun keng imkoniyatlar.</p>
             </div>
           </div>
@@ -303,9 +303,9 @@ export default function Home() {
           <section className="flex-1 flex flex-col gap-8 items-center md:items-start bg-gradient-to-br from-yellow-200/30 via-white/10 to-pink-200/20 shadow-2xl rounded-[2.5rem] px-10 py-12 md:py-16 border-0 md:ml-8 backdrop-blur-2xl">
             <h3 className="text-4xl font-black text-yellow-300 mb-2 flex items-center gap-4 drop-shadow-lg">
               <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-yellow-100/30 shadow-lg"><MapPin className="h-10 w-10 text-yellow-400 animate-pulse" /></span>
-              Turtkul, Qoraqalpog'iston
+              To'rtko'l, Qoraqalpog'iston
             </h3>
-            <p className="text-gray-100/90 mb-4 text-xl font-medium">ClassMaster o'quv markazi, Turtkul tumani, Qoraqalpog'iston Respublikasi</p>
+            <p className="text-gray-100/90 mb-4 text-xl font-medium">ClassMaster o'quv markazi, To'rtko'l tumani, Qoraqalpog'iston Respublikasi</p>
             <div className="flex flex-wrap gap-4 mt-2">
               <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998335325500">+998 33 532 55 00</a></span>
               <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998958995500">+998 95 899 55 00</a></span>
@@ -329,7 +329,7 @@ export default function Home() {
               />
               {/* Bottom overlay info */}
               <div className="absolute bottom-0 left-0 w-full flex flex-col md:flex-row items-center justify-between gap-2 px-8 py-4 bg-gradient-to-t from-[#232b4d]/80 via-transparent to-transparent z-10 pointer-events-none">
-                <span className="text-lg md:text-xl font-bold text-yellow-200 pointer-events-auto">ClassMaster, Turtkul</span>
+                <span className="text-lg md:text-xl font-bold text-yellow-200 pointer-events-auto">ClassMaster, To'rtko'l</span>
                 <a
                   href={MAPS_URL}
                   target="_blank"

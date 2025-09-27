@@ -121,8 +121,8 @@ export default function ApplicationPage() {
     <>
       <Head>
         <title>ClassMasterga Ariza Topshirish - Qabulga Yozilish | ClassMaster.uz</title>
-        <meta name="description" content="ClassMaster - Qoraqalpog'iston Respublikasi Turtkul tumanidagi o'quv markaziga ariza topshirish. Ingliz tili, IT, dasturlash, matematika, fizika, kimyo kurslariga qabulga yozilish." />
-        <meta name="keywords" content="classmasterga ariza, classmaster qabulga topshirish, turtkul ta'lim, qoraqalpog'iston o'quv markazi, ingliz tili kursi, IT kurslar, dasturlash" />
+        <meta name="description" content="ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi o'quv markaziga ariza topshirish. Ingliz tili, IT, dasturlash, matematika, fizika, kimyo kurslariga qabulga yozilish." />
+        <meta name="keywords" content="classmasterga ariza, classmaster qabulga topshirish, To'rtko'l ta'lim, qoraqalpog'iston o'quv markazi, ingliz tili kursi, IT kurslar, dasturlash" />
         <link rel="canonical" href="https://classmaster.uz/classmasterga-ariza-topshirish" />
       </Head>
 
@@ -134,7 +134,7 @@ export default function ApplicationPage() {
               <a href="/">
                 <Image
                   src="https://classmaster.netlify.app/front/img/logo_white.png"
-                  alt="ClassMaster - Qoraqalpog'iston Respublikasi Turtkul Tumani"
+                  alt="ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l Tumani"
                   width={150}
                   height={60}
                   className="mx-auto"
@@ -144,7 +144,7 @@ export default function ApplicationPage() {
                 ClassMasterga Ariza Topshirish
               </h1>
               <p className="text-gray-600 mt-2">
-                Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz
+                Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz
               </p>
             </div>
           </div>
@@ -258,7 +258,7 @@ export default function ApplicationPage() {
                 </CardHeader>
                 <CardContent className="space-y-3">
                   <p className="text-gray-700">
-                    <strong>Manzil:</strong> Qoraqalpog'iston Respublikasi Turtkul tumani
+                    <strong>Manzil:</strong> Qoraqalpog'iston Respublikasi To'rtko'l tumani
                   </p>
                   <p className="text-gray-700">
                     <strong>Telefon:</strong> +998 95 899 55 00
@@ -308,18 +308,18 @@ export default function ApplicationPage() {
           {/* SEO Content */}
           <div className="mt-12 bg-white rounded-lg shadow-lg p-6">
             <h2 className="text-2xl font-bold text-gray-900 mb-4">
-              ClassMaster - Turtkul Tumanidagi Eng Yaxshi Ta'lim Markazi
+              ClassMaster - To'rtko'l Tumanidagi Eng Yaxshi Ta'lim Markazi
             </h2>
             <div className="prose prose-gray max-w-none">
               <p className="text-gray-700 mb-4">
-                ClassMaster - Qoraqalpog'iston Respublikasi Turtkul tumanidagi ilg'or o'quv markaz bo'lib,
+                ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz bo'lib,
                 talabalar va o'quvchilarga sifatli ta'lim berish maqsadida tashkil etilgan.
                 Bizning markazda ingliz tili, IT va dasturlash, matematika, fizika, kimyo kabi
                 muhim fanlar bo'yicha professional o'qituvchilar tomonidan darslar o'tiladi.
               </p>
               <p className="text-gray-700 mb-4">
                 ClassMasterga ariza topshirish orqali siz kurslarimizga ro'yxatdan o'tishingiz va
-                kelajak kasblariga tayyorlashingiz mumkin. Turtkul tumanidagi eng yaxshi
+                kelajak kasblariga tayyorlashingiz mumkin. To'rtko'l tumanidagi eng yaxshi
                 ta'lim markazlaridan biri - ClassMaster.
               </p>
               <p className="text-gray-700">
