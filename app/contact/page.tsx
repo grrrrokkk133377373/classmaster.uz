@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
     return (
-        <div className="min-h-screen pt-32 pb-20 px-4">
+        <div className="min-h-screen pt-32 pb-32 px-4">
             <div className="container mx-auto max-w-6xl">
                 <div className="text-center mb-16">
                     <h1 className="text-4xl md:text-6xl font-black mb-6 bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 bg-clip-text text-transparent">
