@@ -9,7 +9,8 @@ import Image from "next/image"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { PhoneInput } from "@/components/ui/phone-input"
-import { Phone, User, MapPin, GraduationCap, Clock, BookOpen, Users } from "lucide-react"
+import { Phone, User, MapPin, GraduationCap, Clock, BookOpen, Users, Send, MessageCircle, Sparkles, CheckCircle2 } from "lucide-react"
+import { motion } from "framer-motion"
 import {
   AlertDialog,
   AlertDialogContent,
@@ -17,7 +18,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
-import Head from "next/head"
+import Link from "next/link"
 
 // Subjects and Teachers Data
 const subjects = [
@@ -119,54 +120,49 @@ export default function ApplicationPage() {
 
   return (
     <>
-      <Head>
-        <title>ClassMasterga Ariza Topshirish - Qabulga Yozilish | ClassMaster.uz</title>
-        <meta name="description" content="ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi o'quv markaziga ariza topshirish. Ingliz tili, IT, dasturlash, matematika, fizika, kimyo kurslariga qabulga yozilish." />
-        <meta name="keywords" content="classmasterga ariza, classmaster qabulga topshirish, To'rtko'l ta'lim, qoraqalpog'iston o'quv markazi, ingliz tili kursi, IT kurslar, dasturlash" />
-        <link rel="canonical" href="https://classmaster.uz/classmasterga-ariza-topshirish" />
-      </Head>
-
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-50 pt-20">
         {/* Header Section */}
-        <div className="bg-white shadow-sm border-b">
-          <div className="max-w-4xl mx-auto px-4 py-6">
-            <div className="text-center">
-              <a href="/">
-                <Image
-                  src="https://classmaster.netlify.app/front/img/logo_white.png"
-                  alt="ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l Tumani"
-                  width={150}
-                  height={60}
-                  className="mx-auto"
-                />
-              </a>
-              <h1 className="text-3xl font-bold text-gray-900 mt-4">
+        <div className="bg-white shadow-sm border-b border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 py-8">
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="text-center"
+            >
+              <h1 className="text-4xl md:text-5xl font-black mb-4 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 bg-clip-text text-transparent">
                 ClassMasterga Ariza Topshirish
               </h1>
-              <p className="text-gray-600 mt-2">
+              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
                 Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 py-8">
-          <div className="grid md:grid-cols-2 gap-8">
+        <div className="max-w-7xl mx-auto px-4 py-12">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* Application Form */}
-            <div>
-              <Card className="shadow-lg border border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-2xl font-bold text-center">Kursga Yozilish</CardTitle>
-                  <p className="text-center text-gray-500 text-sm pt-2">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <Card className="shadow-2xl border-2 border-gray-100 rounded-3xl overflow-hidden bg-white">
+                <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 p-6">
+                  <CardTitle className="text-3xl font-black text-center text-black mb-2">
+                    Kursga Yozilish
+                  </CardTitle>
+                  <p className="text-center text-gray-900/80 text-sm font-medium">
                     Ma'lumotlaringizni qoldiring va biz siz bilan bog'lanamiz
                   </p>
-                </CardHeader>
-                <CardContent>
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                </div>
+                <CardContent className="p-8">
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="space-y-2">
-                      <label htmlFor="name" className="font-medium text-gray-700">Ism Familiya</label>
+                      <label htmlFor="name" className="font-bold text-gray-800 text-sm">Ism Familiya</label>
                       <div className="relative">
-                        <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <User className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
                         <Input
                           id="name"
                           name="name"
@@ -175,20 +171,20 @@ export default function ApplicationPage() {
                           placeholder="To'liq ismingizni kiriting"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
-                          className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0"
+                          className="pl-12 h-14 bg-gray-50 rounded-xl border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-2 focus-visible:ring-yellow-500/20 transition-all"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="subject" className="font-medium text-gray-700">Fan</label>
+                      <label htmlFor="subject" className="font-bold text-gray-800 text-sm">Fan</label>
                       <div className="relative">
-                        <BookOpen className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <BookOpen className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
                         <Select value={selectedSubject} onValueChange={(value) => {
                           setSelectedSubject(value);
-                          setSelectedTeacher(""); // Reset teacher when subject changes
+                          setSelectedTeacher("");
                         }}>
-                          <SelectTrigger className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0">
+                          <SelectTrigger className="pl-12 h-14 bg-gray-50 rounded-xl border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-2 focus-visible:ring-yellow-500/20 transition-all">
                             <SelectValue placeholder="Fanni tanlang" />
                           </SelectTrigger>
                           <SelectContent>
@@ -203,15 +199,15 @@ export default function ApplicationPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="teacher" className="font-medium text-gray-700">Ustoz</label>
+                      <label htmlFor="teacher" className="font-bold text-gray-800 text-sm">Ustoz</label>
                       <div className="relative">
-                        <Users className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <Users className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
                         <Select
                           value={selectedTeacher}
                           onValueChange={setSelectedTeacher}
                           disabled={!selectedSubject}
                         >
-                          <SelectTrigger className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0">
+                          <SelectTrigger className="pl-12 h-14 bg-gray-50 rounded-xl border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-2 focus-visible:ring-yellow-500/20 transition-all disabled:opacity-50">
                             <SelectValue placeholder={selectedSubject ? "Ustozni tanlang" : "Avval fanni tanlang"} />
                           </SelectTrigger>
                           <SelectContent>
@@ -226,117 +222,197 @@ export default function ApplicationPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <label htmlFor="phone" className="font-medium text-gray-700">Telefon Raqam</label>
+                      <label htmlFor="phone" className="font-bold text-gray-800 text-sm">Telefon Raqam</label>
                       <div className="relative">
-                        <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400 z-10" />
                         <PhoneInput
                           id="phone"
                           required
                           placeholder='+998 (XX) XXX-XX-XX'
                           value={phone}
                           onAccept={(value) => setPhone(String(value))}
-                          className="pl-11 h-12 bg-gray-100 rounded-md border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-0"
+                          className="pl-12 h-14 bg-gray-50 rounded-xl border-2 border-gray-200 focus:border-yellow-500 focus:bg-white focus-visible:ring-2 focus-visible:ring-yellow-500/20 transition-all"
                         />
                       </div>
                     </div>
-                    <Button type="submit" className="w-full h-12 bg-yellow-500 text-black font-bold hover:bg-yellow-600 text-base" disabled={loading}>
-                      {loading ? "Yuborilmoqda..." : "ClassMasterga Ariza Yuborish"}
+                    
+                    <Button 
+                      type="submit" 
+                      className="w-full h-14 bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 hover:from-yellow-500 hover:to-yellow-700 text-black font-black text-lg rounded-xl shadow-xl hover:shadow-2xl transition-all hover:scale-[1.02] disabled:opacity-50" 
+                      disabled={loading}
+                    >
+                      {loading ? (
+                        <span className="flex items-center gap-2">
+                          <Sparkles className="w-5 h-5 animate-spin" />
+                          Yuborilmoqda...
+                        </span>
+                      ) : (
+                        <span className="flex items-center gap-2">
+                          <Send className="w-5 h-5" />
+                          ClassMasterga Ariza Yuborish
+                        </span>
+                      )}
                     </Button>
                   </form>
                 </CardContent>
               </Card>
-            </div>
+            </motion.div>
 
             {/* Information Section */}
-            <div className="space-y-6">
-              <Card className="shadow-lg border border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <MapPin className="h-5 w-5 text-yellow-500" />
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="space-y-6"
+            >
+              {/* Contact Information */}
+              <Card className="shadow-2xl border-2 border-gray-100 rounded-3xl overflow-hidden bg-white">
+                <div className="bg-gradient-to-r from-gray-900 to-gray-800 p-6">
+                  <CardTitle className="text-2xl font-black text-white flex items-center gap-3">
+                    <MapPin className="h-6 w-6 text-yellow-400" />
                     Manzil va Bog'lanish
                   </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <p className="text-gray-700">
-                    <strong>Manzil:</strong> Qoraqalpog'iston Respublikasi To'rtko'l tumani
-                  </p>
-                  <p className="text-gray-700">
-                    <strong>Telefon:</strong> +998 95 899 55 00
-                  </p>
-                  <p className="text-gray-700">
-                    <strong>Email:</strong> info@classmaster.uz
-                  </p>
+                </div>
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                    <MapPin className="h-5 w-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold text-gray-900 mb-1">Manzil</p>
+                      <p className="text-gray-700">Qoraqalpog'iston Respublikasi To'rtko'l tumani</p>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                    <Phone className="h-5 w-5 text-yellow-500 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold text-gray-900 mb-1">Telefon</p>
+                      <a href="tel:+998958995500" className="text-gray-700 hover:text-yellow-600 transition-colors">
+                        +998 95 899 55 00
+                      </a>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start gap-4 p-4 bg-gradient-to-r from-yellow-50 to-yellow-100 rounded-xl border-2 border-yellow-200">
+                    <MessageCircle className="h-5 w-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+                    <div>
+                      <p className="font-bold text-gray-900 mb-1">Telegram Manager</p>
+                      <a 
+                        href="https://t.me/Classmaster_admin" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        className="text-yellow-600 hover:text-yellow-700 font-semibold transition-colors flex items-center gap-2"
+                      >
+                        @Classmaster_admin
+                        <Send className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
 
-              <Card className="shadow-lg border border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <GraduationCap className="h-5 w-5 text-yellow-500" />
+              {/* Courses */}
+              <Card className="shadow-2xl border-2 border-gray-100 rounded-3xl overflow-hidden bg-white">
+                <div className="bg-gradient-to-r from-yellow-400 via-yellow-500 to-yellow-600 p-6">
+                  <CardTitle className="text-2xl font-black text-black flex items-center gap-3">
+                    <GraduationCap className="h-6 w-6" />
                     Ta'lim Kurslari
                   </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2 text-gray-700">
-                    <li>• Ingliz tili</li>
-                    <li>• Rus tili</li>
-                    <li>• Nemis tili</li>
-                    <li>• Turk tili</li>
-                    <li>• Xitoy tili</li>
-                    <li>• Matematika</li>
-                    <li>• Boshlangich ta'lim</li>
-                    <li>• Dasturlash</li>
-                  </ul>
+                </div>
+                <CardContent className="p-6">
+                  <div className="grid grid-cols-2 gap-3">
+                    {subjects.map((subject, index) => (
+                      <motion.div
+                        key={subject}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.05 }}
+                        className="flex items-center gap-2 p-3 bg-gray-50 rounded-xl hover:bg-yellow-50 transition-colors group"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-yellow-500 group-hover:text-yellow-600 transition-colors flex-shrink-0" />
+                        <span className="text-gray-700 font-medium text-sm group-hover:text-gray-900 transition-colors">
+                          {subject}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
                 </CardContent>
               </Card>
 
-              <Card className="shadow-lg border border-gray-200">
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-yellow-500" />
+              {/* Working Hours */}
+              <Card className="shadow-2xl border-2 border-gray-100 rounded-3xl overflow-hidden bg-white">
+                <div className="bg-gradient-to-r from-gray-900 to-gray-800 p-6">
+                  <CardTitle className="text-2xl font-black text-white flex items-center gap-3">
+                    <Clock className="h-6 w-6 text-yellow-400" />
                     Ish Vaqti
                   </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2 text-gray-700">
-                  <p><strong>Dushanba - Shanba:</strong> 09:00 - 18:00</p>
-                  <p><strong>Yakshanba:</strong> 10:00 - 16:00</p>
+                </div>
+                <CardContent className="p-6 space-y-3">
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <span className="font-bold text-gray-900">Dushanba - Shanba</span>
+                    <span className="text-gray-700 font-semibold">09:00 - 18:00</span>
+                  </div>
+                  <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <span className="font-bold text-gray-900">Yakshanba</span>
+                    <span className="text-gray-700 font-semibold">10:00 - 16:00</span>
+                  </div>
                 </CardContent>
               </Card>
-            </div>
+            </motion.div>
           </div>
 
           {/* SEO Content */}
-          <div className="mt-12 bg-white rounded-lg shadow-lg p-6">
-            <h2 className="text-2xl font-bold text-gray-900 mb-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-12 bg-white rounded-3xl shadow-xl p-8 md:p-12 border-2 border-gray-100"
+          >
+            <h2 className="text-3xl font-black text-gray-900 mb-6">
               ClassMaster - To'rtko'l Tumanidagi Eng Yaxshi Ta'lim Markazi
             </h2>
-            <div className="prose prose-gray max-w-none">
-              <p className="text-gray-700 mb-4">
+            <div className="prose prose-gray max-w-none space-y-4">
+              <p className="text-gray-700 text-lg leading-relaxed">
                 ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz bo'lib,
                 talabalar va o'quvchilarga sifatli ta'lim berish maqsadida tashkil etilgan.
                 Bizning markazda ingliz tili, IT va dasturlash, matematika, fizika, kimyo kabi
                 muhim fanlar bo'yicha professional o'qituvchilar tomonidan darslar o'tiladi.
               </p>
-              <p className="text-gray-700 mb-4">
+              <p className="text-gray-700 text-lg leading-relaxed">
                 ClassMasterga ariza topshirish orqali siz kurslarimizga ro'yxatdan o'tishingiz va
                 kelajak kasblariga tayyorlashingiz mumkin. To'rtko'l tumanidagi eng yaxshi
                 ta'lim markazlaridan biri - ClassMaster.
               </p>
-              <p className="text-gray-700">
+              <p className="text-gray-700 text-lg leading-relaxed">
                 Qabulga topshirish uchun yuqoridagi forma orqali arizangizni yuboring
-                yoki to'g'ridan-to'g'ri biz bilan bog'laning. ClassMaster.uz - sizning kelajagingiz uchun!
+                yoki to'g'ridan-to'g'ri biz bilan Telegram orqali bog'laning: <a href="https://t.me/Classmaster_admin" target="_blank" rel="noopener noreferrer" className="text-yellow-600 hover:text-yellow-700 font-semibold">@Classmaster_admin</a>
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 
-      <AlertDialog open={showSuccessModal}>
-        <AlertDialogContent>
+      <AlertDialog open={showSuccessModal} onOpenChange={setShowSuccessModal}>
+        <AlertDialogContent className="rounded-3xl">
           <AlertDialogHeader>
-            <AlertDialogTitle>✅ Arizangiz bordi!</AlertDialogTitle>
-            <AlertDialogDescription>
-              Sizning arizangiz muvaffaqiyatli qabul qilindi. Tez orada operatorlarimiz siz bilan bog'lanishadi.
+            <div className="flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mx-auto mb-4">
+              <CheckCircle2 className="w-8 h-8 text-green-600" />
+            </div>
+            <AlertDialogTitle className="text-2xl font-black text-center text-gray-900">
+              ✅ Arizangiz muvaffaqiyatli yuborildi!
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-center text-gray-600 text-lg">
+              Sizning arizangiz qabul qilindi. Tez orada operatorlarimiz siz bilan bog'lanishadi.
+              <br />
+              <br />
+              <a 
+                href="https://t.me/Classmaster_admin" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 mt-4 px-6 py-3 bg-gradient-to-r from-yellow-400 to-yellow-600 text-black font-bold rounded-xl hover:from-yellow-500 hover:to-yellow-700 transition-all"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Telegram orqali bog'lanish
+              </a>
             </AlertDialogDescription>
           </AlertDialogHeader>
         </AlertDialogContent>

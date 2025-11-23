@@ -4,355 +4,395 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { motion } from "framer-motion"
-import { GraduationCap, Code, Globe, MapPin, Phone, Trophy, Star, Award, Target, Users, Layers } from "lucide-react"
-import CanvasCarousel from "@/components/canvas-carousel"
-import { useRef, useEffect, useState } from "react"
+import {
+  GraduationCap, Code, Globe, Star, Award,
+  Users, Layers, Sparkles, ArrowRight, CheckCircle2,
+  Zap, Shield, Heart, Rocket, BookOpen, Target
+} from "lucide-react"
 
 const features = [
   {
-    icon: <GraduationCap className="h-8 w-8 text-yellow-400" />,
-    title: "Professional O'qituvchilar",
-    desc: "Har bir kursda tajribali va sertifikatlangan ustozlar."
+    icon: <GraduationCap className="h-8 w-8" />,
+    title: "Professional Ustozlar",
+    desc: "O'z sohasining yetuk mutaxassislari va xalqaro sertifikatga ega o'qituvchilar.",
+    color: "bg-blue-50 text-blue-600"
   },
   {
-    icon: <Code className="h-8 w-8 text-yellow-400" />,
-    title: "IT va Zamonaviy Fanlar",
-    desc: "Dasturlash, ingliz tili, matematika va boshqa yo'nalishlar."
+    icon: <Rocket className="h-8 w-8" />,
+    title: "Zamonaviy Metodika",
+    desc: "Interaktiv darslar va eng so'nggi o'qitish texnologiyalari.",
+    color: "bg-purple-50 text-purple-600"
   },
   {
-    icon: <Globe className="h-8 w-8 text-yellow-400" />,
-    title: "Kelajak Kasblari",
-    desc: "Zamonaviy kasblarga tayyorlov va amaliy bilimlar."
+    icon: <Target className="h-8 w-8" />,
+    title: "Aniq Natijalar",
+    desc: "Har bir o'quvchining o'zlashtirish darajasini doimiy nazorat qilish.",
+    color: "bg-pink-50 text-pink-600"
+  },
+  {
+    icon: <Shield className="h-8 w-8" />,
+    title: "Kafolatlangan Ta'lim",
+    desc: "Sifatli ta'lim va o'quvchilar xavfsizligi bizning ustuvor vazifamiz.",
+    color: "bg-amber-50 text-amber-600"
   },
 ]
 
 const directions = [
   {
-    icon: <Globe className="h-12 w-12 text-blue-400 drop-shadow-lg" />, title: "Ingliz tili", desc: "Speaking, IELTS va kommunikatsiya uchun zamonaviy ingliz tili kurslari.", color: "from-blue-400/80 to-blue-600/80"
+    icon: <Globe className="h-12 w-12" />,
+    title: "Ingliz tili",
+    desc: "General English, IELTS va CEFR imtihonlariga tayyorlov.",
+    color: "from-blue-500 to-cyan-400",
+    bg: "bg-blue-50",
+    features: ["Speaking Club", "Mock Exams", "Grammar", "Vocabulary"]
   },
   {
-    icon: <Code className="h-12 w-12 text-indigo-400 drop-shadow-lg" />, title: "IT va Dasturlash", desc: "Dasturlash, algoritmlar va zamonaviy texnologiyalarni o'rganing.", color: "from-indigo-400/80 to-indigo-600/80"
+    icon: <Code className="h-12 w-12" />,
+    title: "IT va Dasturlash",
+    desc: "Frontend, Backend va Python dasturlash tillarini o'rganing.",
+    color: "from-violet-500 to-purple-400",
+    bg: "bg-violet-50",
+    features: ["Web Dasturlash", "Python", "Telegram Bot", "Kompyuter savodxonligi"]
   },
   {
-    icon: <Star className="h-12 w-12 text-yellow-400 drop-shadow-lg" />, title: "Matematika", desc: "Mantiq, olimpiada va amaliy matematika chuqur bilimlari.", color: "from-yellow-400/80 to-yellow-600/80"
+    icon: <BookOpen className="h-12 w-12" />,
+    title: "Aniq Fanlar",
+    desc: "Matematika va Fizika fanlarini chuqurlashtirilgan holda o'rganing.",
+    color: "from-amber-500 to-orange-400",
+    bg: "bg-amber-50",
+    features: ["Matematika", "Fizika", "Mantiq", "DTM tayyorlov"]
   },
   {
-    icon: <Award className="h-12 w-12 text-pink-400 drop-shadow-lg" />, title: "Fizika & Kimyo", desc: "Fizika va kimyo fanlaridan laboratoriya va nazariy bilimlar.", color: "from-pink-400/80 to-pink-600/80"
+    icon: <GraduationCap className="h-12 w-12" />,
+    title: "Boshlang'ich Ta'lim",
+    desc: "Yosh o'quvchilar uchun asosiy bilimlar va tayyorlov dasturlari.",
+    color: "from-green-500 to-emerald-400",
+    bg: "bg-green-50",
+    features: ["1-4 sinflar", "Matematika", "Ona tili", "Tabiiy fanlar"]
   },
 ]
 
-const olympiadFeatures = [
-  {
-    icon: <Trophy className="h-10 w-10 text-purple-400" />,
-    title: "Respublika Olimpiadalari",
-    desc: "Matematika, fizika, kimyo va informatika bo'yicha respublika miqyosidagi olimpiadalarga tayyorlov"
-  },
-  {
-    icon: <Star className="h-10 w-10 text-purple-400" />,
-    title: "Xalqaro Musobaqalar",
-    desc: "Xalqaro olimpiadalarga qatnashish va g'alaba qozonish uchun maxsus dasturlar"
-  },
-  {
-    icon: <Award className="h-10 w-10 text-purple-400" />,
-    title: "Sertifikatlar va Mukofotlar",
-    desc: "Olimpiada g'oliblari uchun maxsus sertifikatlar va mukofotlar"
-  },
-  {
-    icon: <Target className="h-10 w-10 text-purple-400" />,
-    title: "Individual Yondashuv",
-    desc: "Har bir o'quvchining qobiliyatlariga mos individual olimpiada tayyorlov dasturi"
-  }
+const stats = [
+  { value: "1000+", label: "O'quvchilar", color: "text-blue-600" },
+  { value: "95%", label: "Natijalar", color: "text-purple-600" },
+  { value: "50+", label: "Ustozlar", color: "text-pink-600" },
+  { value: "5+", label: "Yillik Tajriba", color: "text-amber-600" },
 ]
-
-const MAPS_URL = "https://www.google.com/maps/place/ClassMaster/@41.5526269,60.9949421,17z"
-
-// Decorative SVG background for footer
-function FooterDecor() {
-  return (
-    <svg className="absolute left-0 top-0 w-full h-full z-0" width="100%" height="100%" viewBox="0 0 1440 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <ellipse cx="200" cy="350" rx="180" ry="80" fill="#facc15" fillOpacity="0.08" />
-      <ellipse cx="1240" cy="80" rx="160" ry="60" fill="#818cf8" fillOpacity="0.10" />
-      <ellipse cx="900" cy="350" rx="120" ry="50" fill="#f472b6" fillOpacity="0.10" />
-    </svg>
-  )
-}
 
 export default function Home() {
-  // Mouse-following light effect
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const containerRef = useRef(null);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const el = containerRef.current as HTMLElement | null;
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        setMouse({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-      }
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
   return (
-    <main ref={containerRef} className="relative min-h-screen overflow-hidden pt-28">
-      {/* Animated gradient/parallax background decor */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute left-0 top-0 w-[600px] h-[600px] bg-gradient-to-br from-yellow-300/30 via-pink-300/20 to-blue-400/20 rounded-full blur-3xl animate-pulse" style={{ filter: 'blur(80px)' }} />
-        <div className="absolute right-0 top-0 w-[400px] h-[400px] bg-gradient-to-tr from-blue-400/30 to-pink-400/10 rounded-full blur-2xl animate-pulse" style={{ filter: 'blur(60px)' }} />
-        <div className="absolute left-1/2 bottom-0 w-[700px] h-[300px] bg-gradient-to-tl from-pink-400/20 to-yellow-300/10 rounded-full blur-3xl animate-pulse" style={{ filter: 'blur(100px)', transform: 'translateX(-50%)' }} />
-      </div>
-      {/* Mouse-following light */}
-      <div
-        className="pointer-events-none fixed left-0 top-0 w-full h-full z-0"
-        style={{
-          background: `radial-gradient(600px at ${mouse.x}px ${mouse.y}px, rgba(255,255,200,0.18) 0%, transparent 80%)`,
-          transition: "background 0.2s",
-        }}
-      />
-      {/* Canvas Animated Background */}
-      <CanvasCarousel currentSlide={0} />
+    <div className="flex flex-col min-h-screen bg-white overflow-hidden">
+
       {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center text-center py-28 px-4 relative z-10 min-h-[70vh]">
-        {/* SVG/Blur background decor */}
-        <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[600px] h-[300px] bg-gradient-to-br from-yellow-200/30 via-pink-200/20 to-blue-200/20 rounded-full blur-3xl opacity-70 -z-10" />
-        <motion.div initial={{ opacity: 0, y: -60 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.9 }} viewport={{ once: true }}>
-          <Image src="/logo-white.png" alt="ClassMaster" width={180} height={70} className="mx-auto drop-shadow-xl" priority />
-          <h1 className="mt-8 text-4xl md:text-6xl font-extrabold bg-gradient-to-r from-yellow-400 via-yellow-200 to-yellow-400 bg-clip-text text-transparent drop-shadow-lg">
-            ClassMaster
-          </h1>
-          <p className="mt-4 text-lg md:text-2xl text-gray-200 max-w-2xl mx-auto font-medium drop-shadow">
-            To'rtko'l tumanidagi zamonaviy o'quv markazi: ingliz tili, IT, matematika va kelajak kasblari uchun eng yaxshi tanlov!
-          </p>
-          {/* Animated badges */}
-          <div className="flex flex-wrap justify-center gap-4 mt-8 mb-4 animate-fadein">
-            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-yellow-300/20 text-yellow-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Users className="w-5 h-5 animate-bounce" /> 1000+ o‘quvchi</span>
-            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-blue-300/20 text-blue-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Layers className="w-5 h-5 animate-spin-slow" /> Chet tillariga yo'naltirilgan</span>
-            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-pink-300/20 text-pink-200 font-bold text-lg shadow hover:scale-105 transition-transform"><GraduationCap className="w-5 h-5 animate-pulse" /> Professional ustozlar</span>
-            <span className="flex items-center gap-2 px-5 py-2 rounded-full bg-green-300/20 text-green-200 font-bold text-lg shadow hover:scale-105 transition-transform"><Trophy className="w-5 h-5 animate-bounce" /> Olimpiada natijalari</span>
-          </div>
-          <Link href="/classmasterga-ariza-topshirish">
-            <Button size="lg" className="mt-6 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-bold shadow-xl px-10 py-6 text-lg rounded-full">
-              Ariza Topshirish
-            </Button>
-          </Link>
-        </motion.div>
-        {/* Why ClassMaster section */}
-        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} viewport={{ once: true }} className="mt-16 max-w-3xl mx-auto">
-          <h2 className="text-2xl md:text-3xl font-bold text-yellow-200 mb-8 drop-shadow">Nima uchun <span className="text-white">ClassMaster?</span></h2>
-          <div className="flex flex-col md:flex-row gap-8 justify-center">
-            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
-              <GraduationCap className="w-10 h-10 text-yellow-300 mb-3 animate-bounce" />
-              <h3 className="text-lg font-bold text-yellow-200 mb-2">Professional ustozlar</h3>
-              <p className="text-gray-200 text-base">Har bir yo‘nalishda tajribali va sertifikatlangan o‘qituvchilar.</p>
-            </div>
-            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
-              <Trophy className="w-10 h-10 text-green-300 mb-3 animate-pulse" />
-              <h3 className="text-lg font-bold text-green-200 mb-2">Olimpiada natijalari</h3>
-              <p className="text-gray-200 text-base">O‘quvchilarimiz respublika va xalqaro olimpiadalarda yuqori natijalarga erishmoqda.</p>
-            </div>
-            <div className="flex-1 bg-white/10 rounded-2xl p-6 flex flex-col items-center shadow-lg hover:scale-105 transition-transform">
-              <Layers className="w-10 h-10 text-blue-300 mb-3 animate-spin-slow" />
-              <h3 className="text-lg font-bold text-blue-200 mb-2">Chet tillariga yo'naltirilgan kurslar</h3>
-              <p className="text-gray-200 text-base">IT, ingliz tili, matematika, fanlar va zamonaviy kasblar uchun keng imkoniyatlar.</p>
-            </div>
-          </div>
-        </motion.div>
-      </section>
+      <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 overflow-hidden">
+        {/* Abstract Background Shapes */}
+        <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+          <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] rounded-full bg-gradient-to-br from-purple-200/40 to-blue-200/40 blur-3xl animate-blob" />
+          <div className="absolute bottom-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-gradient-to-tr from-amber-200/40 to-pink-200/40 blur-3xl animate-blob animation-delay-2000" />
+          <div className="absolute top-[40%] left-[30%] w-[400px] h-[400px] rounded-full bg-gradient-to-r from-cyan-200/30 to-emerald-200/30 blur-3xl animate-blob animation-delay-4000" />
+        </div>
 
-      {/* Features Section */}
-      <section className="max-w-5xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-10 z-10 relative">
-        {features.map((f, i) => (
+        <div className="container mx-auto text-center relative z-10">
           <motion.div
-            key={f.title}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: i * 0.2 }}
-            viewport={{ once: true }}
-            className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-8 flex flex-col items-center text-center border border-yellow-100/20 hover:scale-105 transition-transform"
-          >
-            <div className="mb-4">{f.icon}</div>
-            <h3 className="text-xl font-bold text-yellow-300 mb-2 drop-shadow">{f.title}</h3>
-            <p className="text-gray-200 text-base">{f.desc}</p>
-          </motion.div>
-        ))}
-      </section>
-
-      {/* Olympiad Section - Different Style */}
-      <section className="relative py-24 bg-gradient-to-br from-purple-900/60 via-indigo-900/40 to-purple-900/60 backdrop-blur-2xl shadow-2xl rounded-3xl mx-2 my-12">
-        <div className="max-w-6xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
           >
-            <div className="inline-flex items-center gap-3 bg-purple-500/20 backdrop-blur-lg rounded-full px-6 py-3 mb-6 border border-purple-300/30">
-              <Trophy className="h-6 w-6 text-purple-300" />
-              <span className="text-purple-200 font-semibold">Olimpiada Markazi</span>
+
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-gray-200 shadow-sm mb-8 animate-float">
+              <Sparkles className="w-4 h-4 text-amber-500" />
+              <span className="text-sm font-medium text-gray-600">Kelajak kasblarini biz bilan o'rganing</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-purple-300 via-pink-300 to-purple-300 bg-clip-text text-transparent mb-6 drop-shadow-lg">
-              Olimpiada.classmaster.uz
-            </h2>
-            <p className="text-xl text-purple-100 max-w-3xl mx-auto leading-relaxed">
-              ClassMaster o'quv markazida olimpiadalarga maxsus e'tibor beriladi.
-              <span className="font-bold text-purple-300"> olimpiada.classmaster.uz </span>
-              domainida olimpiada tayyorlov dasturlari va respublika miqyosidagi musobaqalar bo'lib o'tadi.
+
+            <h1 className="text-5xl md:text-7xl lg:text-8xl font-black mb-6 tracking-tight">
+              <span className="bg-gradient-to-r from-gray-900 via-gray-700 to-gray-900 bg-clip-text text-transparent">
+                Bilim - bu
+              </span>
+              <br />
+              <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
+                Buyuk Kelajak
+              </span>
+            </h1>
+
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-10 leading-relaxed">
+              ClassMaster o'quv markazi — bu zamonaviy bilimlar, professional ustozlar va yuqori natijalar maskani.
             </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Link href="/classmasterga-ariza-topshirish">
+                <Button size="lg" className="h-14 px-8 text-lg rounded-full bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90 shadow-xl shadow-primary/20 transition-all hover:scale-105">
+                  Hoziroq Boshlash
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+              <Link href="#courses">
+                <Button variant="outline" size="lg" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-gray-50 transition-all">
+                  Kurslarni Ko'rish
+                </Button>
+              </Link>
+            </div>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
-            {olympiadFeatures.map((f, i) => (
+          {/* Floating Cards */}
+          <div className="hidden lg:block absolute top-1/2 -translate-y-1/2 left-10 animate-float animation-delay-2000">
+            <div className="bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 w-48">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+                  <Code className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-gray-800">IT Kurslar</div>
+                  <div className="text-xs text-gray-500">Dasturlash</div>
+                </div>
+              </div>
+              <div className="h-1.5 w-full bg-gray-100 rounded-full overflow-hidden">
+                <div className="h-full bg-blue-500 w-[80%] rounded-full" />
+              </div>
+            </div>
+          </div>
+
+          <div className="hidden lg:block absolute top-1/3 right-10 animate-float">
+            <div className="bg-white/80 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/50 w-48">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center text-pink-600">
+                  <Globe className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-gray-800">Ingliz tili</div>
+                  <div className="text-xs text-gray-500">IELTS 7.0+</div>
+                </div>
+              </div>
+              <div className="flex -space-x-2 mt-2">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="w-6 h-6 rounded-full bg-gray-200 border-2 border-white" />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-10 border-y border-gray-100 bg-white/50 backdrop-blur-sm">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, i) => (
               <motion.div
-                key={f.title}
-                initial={{ opacity: 0, y: 40 }}
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: i * 0.15 }}
                 viewport={{ once: true }}
-                className="bg-gradient-to-br from-purple-800/30 to-indigo-800/30 backdrop-blur-lg rounded-2xl shadow-2xl p-6 border border-purple-300/20 hover:scale-105 transition-transform hover:border-purple-300/40"
+                transition={{ delay: i * 0.1 }}
+                className="text-center"
               >
-                <div className="mb-4 flex justify-center">{f.icon}</div>
-                <h3 className="text-lg font-bold text-purple-200 mb-3 text-center drop-shadow">{f.title}</h3>
-                <p className="text-purple-100 text-sm text-center leading-relaxed">{f.desc}</p>
+                <div className={`text-4xl md:text-5xl font-black mb-2 ${stat.color}`}>{stat.value}</div>
+                <div className="text-gray-500 font-medium">{stat.label}</div>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <div className="bg-gradient-to-r from-purple-600/20 to-pink-600/20 backdrop-blur-lg rounded-3xl p-8 border border-purple-300/30">
-              <h3 className="text-2xl font-bold text-purple-200 mb-4">
-                Olimpiada Tayyorlov Dasturi
-              </h3>
-              <p className="text-purple-100 mb-6 max-w-2xl mx-auto">
-                Matematika, fizika, kimyo, informatika va ingliz tili bo'yicha respublika va xalqaro olimpiadalarga
-                professional tayyorlov. Har bir yo'nalishda tajribali o'qituvchilar bilan individual yondashuv.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-purple-600 hover:bg-purple-700 text-white font-bold px-8 py-3 rounded-full shadow-lg">
-                    Olimpiada Dasturi
-                  </Button>
-                </Link>
-                <Link href="https://olimpiada.classmaster.uz/classmaster-top-oquvchilar" target="_blank" rel="noopener noreferrer">
-                  <Button variant="outline" className="border-purple-300 text-black hover:bg-purple-600/20 font-bold px-8 py-3 rounded-full">
-                    Natijalar
-                  </Button>
-                </Link>
+      {/* Features Section */}
+      <section className="py-24 px-4 bg-gray-50/50">
+        <div className="container mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900">Nega aynan ClassMaster?</h2>
+            <p className="text-lg text-gray-600">
+              Bizning o'quv markazimizda siz nafaqat bilim olasiz, balki o'z kelajagingiz uchun mustahkam poydevor qurasiz.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {features.map((f, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="bg-white p-8 rounded-3xl shadow-lg shadow-gray-100/50 border border-gray-100 hover:shadow-xl transition-all"
+              >
+                <div className={`w-14 h-14 rounded-2xl ${f.color} flex items-center justify-center mb-6`}>
+                  {f.icon}
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-3">{f.title}</h3>
+                <p className="text-gray-500 leading-relaxed">{f.desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-4 bg-gray-50/50">
+        <div className="container mx-auto">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-gray-900">Biz haqimizda</h2>
+            <p className="text-lg text-gray-600 leading-relaxed">
+              ClassMaster - Qoraqalpog'iston Respublikasi To'rtko'l tumanidagi ilg'or o'quv markaz bo'lib,
+              talabalar va o'quvchilarga sifatli ta'lim berish maqsadida tashkil etilgan.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 text-center"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <GraduationCap className="w-8 h-8 text-white" />
               </div>
-            </div>
-          </motion.div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Professional Ustozlar</h3>
+              <p className="text-gray-600">
+                O'z sohasining yetuk mutaxassislari va xalqaro sertifikatga ega o'qituvchilar
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 text-center"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Target className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Aniq Natijalar</h3>
+              <p className="text-gray-600">
+                Har bir o'quvchining o'zlashtirish darajasini doimiy nazorat qilish va yaxshilash
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="bg-white p-8 rounded-3xl shadow-lg border border-gray-100 text-center"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-yellow-400 to-yellow-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                <Rocket className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-3">Zamonaviy Metodika</h3>
+              <p className="text-gray-600">
+                Interaktiv darslar va eng so'nggi o'qitish texnologiyalari bilan ta'lim
+              </p>
+            </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Courses Section */}
-      <section className="relative max-w-7xl mx-auto px-4 py-28 z-10">
-        {/* Decorative background gradient and shapes */}
-        <div className="absolute inset-0 pointer-events-none select-none z-0">
-          <div className="absolute -top-32 -left-32 w-96 h-96 bg-gradient-to-br from-blue-400/30 to-pink-400/10 rounded-full blur-3xl" />
-          <div className="absolute -bottom-32 right-0 w-96 h-96 bg-gradient-to-tr from-yellow-400/20 to-indigo-400/10 rounded-full blur-2xl" />
-        </div>
-        <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-14 bg-gradient-to-r from-yellow-300 via-pink-300 to-blue-400 bg-clip-text text-transparent drop-shadow-lg relative z-10">
-          Yo'nalishlarimiz
-        </h2>
-        <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
-          {directions.map((d, i) => (
-            <motion.div
-              key={d.title}
-              initial={{ opacity: 0, y: 40, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.7, delay: i * 0.15 }}
-              viewport={{ once: true }}
-              whileHover={{ scale: 1.07, boxShadow: "0 8px 40px 0 rgba(255,255,180,0.25)", filter: "brightness(1.08)" }}
-              className={`group bg-gradient-to-br ${d.color} rounded-3xl shadow-2xl p-8 flex flex-col items-center text-center border-2 border-white/10 hover:border-yellow-200/40 hover:shadow-yellow-200/30 transition-all backdrop-blur-xl bg-opacity-60 relative overflow-hidden`}
-              style={{ minHeight: 340 }}
-            >
+      <section id="courses" className="py-24 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-grid-pattern opacity-[0.03] -z-10" />
+
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <span className="text-primary font-semibold tracking-wider uppercase text-sm">Yo'nalishlar</span>
+            <h2 className="text-3xl md:text-5xl font-bold mt-2 mb-6 text-gray-900">Bizning Kurslarimiz</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {directions.map((d, i) => (
               <motion.div
-                className="mb-6 flex justify-center items-center w-20 h-20 rounded-full bg-white/10 group-hover:bg-white/20 transition-all shadow-lg"
-                whileHover={{ rotate: 12, scale: 1.1 }}
-                transition={{ type: "spring", stiffness: 300 }}
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.02 }}
+                className="group relative bg-white rounded-[2rem] p-8 md:p-10 shadow-xl shadow-gray-100 border border-gray-100 overflow-hidden"
               >
-                {d.icon}
+                <div className={`absolute top-0 right-0 w-64 h-64 bg-gradient-to-br ${d.color} opacity-10 rounded-bl-[10rem] transition-all group-hover:scale-110`} />
+
+                <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
+                  <div className={`w-20 h-20 rounded-2xl ${d.bg} flex items-center justify-center flex-shrink-0 group-hover:rotate-6 transition-transform`}>
+                    <div className={`text-transparent bg-clip-text bg-gradient-to-br ${d.color}`}>
+                      {d.icon}
+                    </div>
+                  </div>
+
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-gray-900 mb-3">{d.title}</h3>
+                    <p className="text-gray-600 mb-6 text-lg">{d.desc}</p>
+
+                    <div className="grid grid-cols-2 gap-3 mb-8">
+                      {d.features.map((f, idx) => (
+                        <div key={idx} className="flex items-center gap-2 text-sm text-gray-500">
+                          <CheckCircle2 className="w-4 h-4 text-green-500" />
+                          {f}
+                        </div>
+                      ))}
+                    </div>
+
+                    <Link href="/classmasterga-ariza-topshirish">
+                      <Button className={`rounded-xl bg-gradient-to-r ${d.color} text-white shadow-lg hover:shadow-xl transition-all w-full md:w-auto`}>
+                        Batafsil Ma'lumot
+                        <ArrowRight className="ml-2 w-4 h-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
               </motion.div>
-              <h3 className="text-2xl font-bold mb-3 drop-shadow text-white group-hover:text-yellow-200 transition-colors">{d.title}</h3>
-              <p className="text-white/80 text-base mb-6 min-h-[60px]">{d.desc}</p>
-              <a href="https://t.me/Classmaster_admin" target="_blank" rel="noopener noreferrer" className="w-full flex justify-center">
-                <Button size="sm" className="bg-gradient-to-r from-yellow-300 via-yellow-400 to-yellow-500 hover:from-pink-300 hover:to-yellow-400 text-gray-900 font-bold px-6 py-2 rounded-full shadow group-hover:scale-110 group-hover:shadow-lg transition-all flex items-center gap-2">
-                  Batafsil
-                  <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </Button>
-              </a>
-              {/* Glow effect on hover */}
-              <div className="absolute inset-0 pointer-events-none rounded-3xl group-hover:bg-yellow-100/10 group-hover:blur-2xl transition-all duration-300" />
-            </motion.div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Footer with Contact & Maps */}
-      <footer className="w-full mt-32 bg-gradient-to-br from-[#1e193a]/95 via-[#2e026d]/90 to-[#232b4d]/95 rounded-t-[3.5rem] shadow-2xl pt-24 pb-12 px-4 flex flex-col items-center relative z-20 overflow-hidden">
-        <FooterDecor />
-        <div className="max-w-7xl w-full mx-auto flex flex-col md:flex-row gap-16 items-center justify-between relative z-10">
-          {/* Contact Info - Floating Panel */}
-          <section className="flex-1 flex flex-col gap-8 items-center md:items-start bg-gradient-to-br from-yellow-200/30 via-white/10 to-pink-200/20 shadow-2xl rounded-[2.5rem] px-10 py-12 md:py-16 border-0 md:ml-8 backdrop-blur-2xl">
-            <h3 className="text-4xl font-black text-yellow-300 mb-2 flex items-center gap-4 drop-shadow-lg">
-              <span className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-yellow-100/30 shadow-lg"><MapPin className="h-10 w-10 text-yellow-400 animate-pulse" /></span>
-              To'rtko'l, Qoraqalpog'iston
-            </h3>
-            <p className="text-gray-100/90 mb-4 text-xl font-medium">ClassMaster o'quv markazi, To'rtko'l tumani, Qoraqalpog'iston Respublikasi</p>
-            <div className="flex flex-wrap gap-4 mt-2">
-              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998335325500">+998 33 532 55 00</a></span>
-              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-yellow-200/20 text-yellow-300 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Phone className="h-8 w-8" /> <a href="tel:+998958995500">+998 95 899 55 00</a></span>
-              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-blue-200/20 text-blue-200 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Globe className="h-8 w-8" /> <a href="https://classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">classmaster.uz</a></span>
-              <span className="flex items-center gap-3 px-5 py-3 rounded-full bg-pink-200/20 text-pink-200 text-2xl font-bold shadow hover:scale-105 transition-transform cursor-pointer"><Trophy className="h-8 w-8 animate-spin-slow" /> <a href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">olimpiada.classmaster.uz</a></span>
+      {/* CTA Section */}
+      <section className="py-24 px-4">
+        <div className="container mx-auto">
+          <div className="relative rounded-[3rem] bg-gradient-to-br from-gray-900 to-gray-800 p-10 md:p-20 text-center overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-full overflow-hidden">
+              <div className="absolute top-[-50%] left-[-20%] w-[800px] h-[800px] bg-primary/20 rounded-full blur-3xl animate-pulse" />
+              <div className="absolute bottom-[-50%] right-[-20%] w-[800px] h-[800px] bg-secondary/20 rounded-full blur-3xl animate-pulse" />
             </div>
-          </section>
-          {/* Google Maps - Floating Neon Panel */}
-          <section className="flex-1 flex items-center justify-center w-full max-w-2xl mx-auto md:mx-0">
-            <div className="relative w-full h-[500px] sm:h-[340px] md:h-[500px] rounded-[3rem] overflow-hidden shadow-[0_8px_64px_0_rgba(250,204,21,0.10)] to-pink-200/20 group hover:scale-[1.03] transition-transform" style={{boxShadow:'0 0 0 6px #facc15, 0 0 80px 0 #818cf8'}}>
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2985.7676941358527!2d60.99494208561602!3d41.552626873463886!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41dfd97ea5a1efa7%3A0x8604a00892a0aa97!2sClassMaster!5e0!3m2!1sru!2s!4v1751116457686!5m2!1sru!2s"
-                width="100%"
-                height="100%"
-                style={{ border: 0, borderRadius: 48, zIndex: 1 }}
-                allowFullScreen={true}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="ClassMaster Location"
-                className="relative z-1"
-              />
-              {/* Bottom overlay info */}
-              <div className="absolute bottom-0 left-0 w-full flex flex-col md:flex-row items-center justify-between gap-2 px-8 py-4 bg-gradient-to-t from-[#232b4d]/80 via-transparent to-transparent z-10 pointer-events-none">
-                <span className="text-lg md:text-xl font-bold text-yellow-200 pointer-events-auto">ClassMaster, To'rtko'l</span>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pointer-events-auto bg-gradient-to-r from-yellow-300 via-yellow-400 to-pink-400 text-gray-900 font-bold px-7 py-3 rounded-full shadow-lg hover:scale-105 hover:from-pink-300 hover:to-yellow-400 transition-all text-base flex items-center gap-2 mt-2 md:mt-0"
-                >
-                  To'liq xarita
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                </a>
-              </div>
+
+            <div className="relative z-10 max-w-3xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">
+                Kelajagingizni bugundan quring!
+              </h2>
+              <p className="text-gray-300 text-lg mb-10">
+                Hoziroq ro'yxatdan o'ting va birinchi darsda bepul qatnashing.
+              </p>
+              <Link href="/classmasterga-ariza-topshirish">
+                <Button size="lg" className="h-16 px-10 text-xl rounded-full bg-white text-gray-900 hover:bg-gray-100 shadow-2xl transition-transform hover:scale-105">
+                  Ro'yxatdan O'tish
+                </Button>
+              </Link>
             </div>
-          </section>
-        </div>
-        {/* Footer bottom */}
-        <div className="w-full flex flex-col md:flex-row items-center justify-between gap-4 mt-10 pt-8 border-t border-white/10 relative z-10">
-          <div className="flex items-center gap-3">
-            <Image src="/logo-white.png" alt="ClassMaster" width={60} height={24} className="rounded" />
-            <span className="text-gray-400 text-sm">© {new Date().getFullYear()} <a href="https://classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">ClassMaster.uz</a></span>
           </div>
-          <span className="text-pink-300 text-sm">Olimpiada markazi: <a href="https://olimpiada.classmaster.uz" target="_blank" rel="noopener noreferrer" className="underline hover:text-yellow-200">olimpiada.classmaster.uz</a></span>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-gray-100 pt-16 pb-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
+            <div className="flex items-center gap-3">
+              <Image 
+                src="/logo.png" 
+                alt="ClassMaster" 
+                width={150} 
+                height={60} 
+                className="object-contain" 
+              />
+            </div>
+            <div className="flex gap-8 text-gray-600">
+              <Link href="#" className="hover:text-primary transition-colors">Biz haqimizda</Link>
+              <Link href="#courses" className="hover:text-primary transition-colors">Kurslar</Link>
+              <Link href="#" className="hover:text-primary transition-colors">Aloqa</Link>
+            </div>
+          </div>
+          <div className="text-center text-gray-400 text-sm border-t border-gray-100 pt-8">
+            © {new Date().getFullYear()} ClassMaster. Barcha huquqlar himoyalangan.
+          </div>
         </div>
       </footer>
-    </main>
+    </div>
   )
 }
-
