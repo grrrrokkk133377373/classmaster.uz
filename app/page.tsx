@@ -43,6 +43,7 @@ const directions = [
     title: "Ingliz tili",
     desc: "General English, IELTS va CEFR imtihonlariga tayyorlov.",
     color: "from-blue-500 to-cyan-400",
+    textColor: "text-blue-500",
     bg: "bg-blue-50",
     features: ["Speaking Club", "Mock Exams", "Grammar", "Vocabulary"]
   },
@@ -51,6 +52,7 @@ const directions = [
     title: "IT va Dasturlash",
     desc: "Frontend, Backend va Python dasturlash tillarini o'rganing.",
     color: "from-violet-500 to-purple-400",
+    textColor: "text-violet-500",
     bg: "bg-violet-50",
     features: ["Web Dasturlash", "Python", "Telegram Bot", "Kompyuter savodxonligi"]
   },
@@ -59,6 +61,7 @@ const directions = [
     title: "Aniq Fanlar",
     desc: "Matematika va Fizika fanlarini chuqurlashtirilgan holda o'rganing.",
     color: "from-amber-500 to-orange-400",
+    textColor: "text-amber-500",
     bg: "bg-amber-50",
     features: ["Matematika", "Fizika", "Mantiq", "DTM tayyorlov"]
   },
@@ -67,6 +70,7 @@ const directions = [
     title: "Boshlang'ich Ta'lim",
     desc: "Yosh o'quvchilar uchun asosiy bilimlar va tayyorlov dasturlari.",
     color: "from-green-500 to-emerald-400",
+    textColor: "text-green-500",
     bg: "bg-green-50",
     features: ["1-4 sinflar", "Matematika", "Ona tili", "Tabiiy fanlar"]
   },
@@ -311,7 +315,7 @@ export default function Home() {
 
                 <div className="relative z-10 flex flex-col md:flex-row gap-8 items-start">
                   <div className={`w-20 h-20 rounded-2xl ${d.bg} flex items-center justify-center flex-shrink-0 group-hover:rotate-6 transition-transform`}>
-                    <div className={`text-transparent bg-clip-text bg-gradient-to-br ${d.color}`}>
+                    <div className={`${d.textColor}`}>
                       {d.icon}
                     </div>
                   </div>
@@ -374,18 +378,18 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
             <div className="flex items-center gap-3">
-              <Image 
-                src="/logo.png" 
-                alt="ClassMaster" 
-                width={150} 
-                height={60} 
-                className="object-contain" 
+              <Image
+                src="/logo.png"
+                alt="ClassMaster"
+                width={150}
+                height={60}
+                className="object-contain"
               />
             </div>
             <div className="flex gap-8 text-gray-600">
               <Link href="#" className="hover:text-primary transition-colors">Biz haqimizda</Link>
               <Link href="#courses" className="hover:text-primary transition-colors">Kurslar</Link>
-              <Link href="#" className="hover:text-primary transition-colors">Aloqa</Link>
+              <Link href="/contact" className="hover:text-primary transition-colors">Aloqa</Link>
             </div>
           </div>
           <div className="text-center text-gray-400 text-sm border-t border-gray-100 pt-8">

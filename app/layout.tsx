@@ -1,6 +1,9 @@
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import GlassNav from "@/components/glass-nav"
+import CanvasBackground from "@/components/canvas-background"
+
+import TelegramFloat from "@/components/telegram-float"
 
 export const metadata = {
   title: {
@@ -45,9 +48,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="font-poppins bg-background text-foreground antialiased overflow-x-hidden selection:bg-primary/20 selection:text-primary">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
-          <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-background to-background opacity-70"></div>
-          <div className="fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-secondary/20 via-background to-background opacity-70"></div>
+          <div className="fixed inset-0 -z-30 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-background to-background opacity-60"></div>
+          <div className="fixed inset-0 -z-30 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-secondary/10 via-background to-background opacity-60"></div>
+          <CanvasBackground />
           <GlassNav />
+          <TelegramFloat />
           <main className="relative min-h-screen flex flex-col">
             {children}
           </main>

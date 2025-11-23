@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X, Home, BookOpen, Sparkles, GraduationCap } from "lucide-react"
+import { Menu, X, Home, BookOpen, Sparkles, GraduationCap, Phone } from "lucide-react"
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { usePathname } from "next/navigation"
@@ -25,6 +25,7 @@ export default function GlassNav() {
     { href: "/", label: "Asosiy", icon: Home },
     { href: "#courses", label: "Kurslar", icon: BookOpen },
     { href: "#about", label: "Biz haqimizda", icon: GraduationCap },
+    { href: "/contact", label: "Aloqa", icon: Phone },
   ];
 
   return (
@@ -33,8 +34,8 @@ export default function GlassNav() {
       animate={{ y: 0 }}
       transition={{ duration: 0.5 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
-          ? "bg-white/80 backdrop-blur-md shadow-sm border-b border-white/20"
-          : "bg-transparent"
+        ? "bg-white/80 backdrop-blur-md shadow-sm border-b border-white/20"
+        : "bg-transparent"
         }`}
     >
       <nav className="container mx-auto flex items-center justify-between px-4 py-4">
@@ -44,12 +45,12 @@ export default function GlassNav() {
             whileHover={{ scale: 1.05 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
-            <Image 
-              src="/logo.png" 
-              alt="ClassMaster" 
-              width={50} 
-              height={50} 
-              className="object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all" 
+            <Image
+              src="/logo.png"
+              alt="ClassMaster"
+              width={50}
+              height={50}
+              className="object-contain drop-shadow-sm group-hover:drop-shadow-md transition-all"
             />
           </motion.div>
         </Link>
@@ -73,8 +74,8 @@ export default function GlassNav() {
                   }
                 }}
                 className={`flex items-center gap-2 px-4 py-2 rounded-full font-medium text-sm transition-all duration-300 relative cursor-pointer ${isActive
-                    ? "text-primary bg-white shadow-sm"
-                    : "text-gray-600 hover:text-primary hover:bg-white/50"
+                  ? "text-primary bg-white shadow-sm"
+                  : "text-gray-600 hover:text-primary hover:bg-white/50"
                   }`}
               >
                 {isActive && (
@@ -159,8 +160,8 @@ export default function GlassNav() {
                           }
                         }}
                         className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all cursor-pointer ${isActive
-                            ? "bg-primary/10 text-primary"
-                            : "text-gray-600 hover:bg-gray-50"
+                          ? "bg-primary/10 text-primary"
+                          : "text-gray-600 hover:bg-gray-50"
                           }`}
                       >
                         <Icon className="w-5 h-5" />
